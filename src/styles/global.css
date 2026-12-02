@@ -1,0 +1,113 @@
+/* Koham palette (requirements Section 4.6), with contrast measured on white / beige.
+   Sage and Terracotta are decorative only: never text, links or button fills.
+   Text never sits on a Sage background (Forest on Sage is 4.04:1, below 4.5:1). */
+:root {
+  --forest: #344b40;      /* 9.43 / 8.24  headings, body text, primary buttons */
+  --sage: #9baf9b;        /* decorative: dividers, illustration */
+  --sage-tint: #e6ece4;   /* text-safe panel: Forest 7.85:1, Deep Terracotta 5.36:1 */
+  --beige: #f4efe6;       /* page background */
+  --terracotta: #c78f79;  /* decorative accents only */
+  --white: #ffffff;
+  --deep-terracotta: #8a4f3c; /* 6.43 / 5.62  links, call-to-action fill */
+  --deep-sage: #4f6b5c;   /* 5.85 / 5.11  secondary text, icons */
+
+  --todo-bg: #fff4c2;
+  --todo-ink: #5a4300;
+
+  --font-heading: 'Lora', Georgia, 'Times New Roman', serif;
+  --font-body: 'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --measure: 68ch;
+  --wide: 1120px;
+  --gutter: max(5vw, 16px);
+  --radius: 10px;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--beige);
+  color: var(--forest);
+  font: 400 1.0625rem/1.65 var(--font-body); /* 17px, above the 16px minimum */
+}
+img { max-width: 100%; height: auto; }
+
+h1, h2, h3 {
+  font-family: var(--font-heading);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  margin: 0 0 0.5em;
+}
+h1 { font-size: clamp(2rem, 4.5vw, 3rem); }
+h2 { font-size: clamp(1.45rem, 3vw, 1.9rem); margin-top: 1.6em; }
+h3 { font-size: 1.2rem; margin-top: 1.4em; }
+p, ul, ol { margin: 0 0 1em; }
+
+/* Links are always underlined: Deep Terracotta vs Forest text is only 1.47:1. */
+a { color: var(--deep-terracotta); text-decoration: underline; text-underline-offset: 0.18em; }
+a:hover { text-decoration-thickness: 2px; }
+
+/* Visible focus in a colour that passes 3:1 on white and beige. */
+:focus-visible { outline: 3px solid var(--forest); outline-offset: 3px; border-radius: 2px; }
+
+.skip-link {
+  position: absolute; left: 1rem; top: -100px; z-index: 100;
+  background: var(--forest); color: var(--white); padding: 0.6rem 1rem; border-radius: 6px;
+}
+.skip-link:focus { top: 1rem; }
+
+.wrap { max-width: var(--wide); margin: 0 auto; padding-inline: var(--gutter); }
+.narrow { max-width: calc(var(--measure) + 2 * var(--gutter)); }
+.section { padding-block: clamp(2.5rem, 6vw, 4.5rem); }
+.section--white { background: var(--white); }
+.section--tint { background: var(--sage-tint); }
+.muted { color: var(--deep-sage); }
+.lede { font-size: 1.2rem; max-width: var(--measure); }
+.visually-hidden {
+  position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+  clip: rect(0 0 0 0); white-space: nowrap;
+}
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5em;
+  min-height: 44px; padding: 0.65rem 1.25rem; border-radius: 999px;
+  font: 700 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+  border: 2px solid transparent;
+}
+.btn--primary { background: var(--deep-terracotta); color: var(--white); }
+.btn--primary:hover { background: #733f2f; }
+.btn--secondary { background: var(--white); color: var(--forest); border-color: var(--forest); }
+.btn--secondary:hover { background: var(--sage-tint); }
+.btn[hidden] { display: none; }
+
+/* Prose from Markdown */
+.prose { max-width: var(--measure); }
+.prose > :first-child { margin-top: 0; }
+.prose li { margin-bottom: 0.35em; }
+
+/* Placeholders for owner content: visible in every non-release build. */
+.todo, [data-todo] {
+  background: var(--todo-bg); color: var(--todo-ink);
+  border: 1px dashed var(--todo-ink); border-radius: 6px; padding: 0.15em 0.4em;
+}
+p.todo, div[data-todo] { padding: 0.75rem 1rem; }
+
+/* Notices */
+.notice {
+  background: var(--white); border-left: 4px solid var(--deep-sage);
+  padding: 1rem 1.25rem; border-radius: 0 var(--radius) var(--radius) 0; max-width: var(--measure);
+}
+.notice p:last-child { margin-bottom: 0; }
+
+.card {
+  background: var(--white); border-radius: var(--radius); padding: 1.5rem;
+  border: 1px solid #e2dacb;
+}
+.grid { display: grid; gap: 1.25rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); }
+.grid > * { min-width: 0; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

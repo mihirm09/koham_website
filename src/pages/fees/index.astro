@@ -1,0 +1,78 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Todo from '../../components/Todo.astro';
+import Text from '../../components/Text.astro';
+import { feesData as fees } from '../../lib/data';
+import { CONTACT_HREF } from '../../lib/nav';
+
+// Section 8.6: never show placeholder pricing as final. Until the owner sets
+// `confirmed: true` with at least one session, no amounts are shown at all.
+const showFees = fees.confirmed && fees.sessions.length > 0;
+const hsw = fees.howSessionsWork;
+---
+<BaseLayout title="Fees and Pricing" description="Session fees, payment arrangements and how virtual sessions work.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Fees and Pricing</h1>
+
+      {showFees ? (
+        <>
+          <div class="scroll">
+            <table>
+              <thead><tr><th scope="col">Session</th><th scope="col">Duration</th><th scope="col">Fee</th><th scope="col">What it covers</th></tr></thead>
+              <tbody>
+                {fees.sessions.map((s) => (
+                  <tr><th scope="row">{s.name}</th><td class="nowrap">{s.duration}</td><td class="nowrap">{s.fee}</td><td>{s.covers}</td></tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p class="muted"><Text value={fees.currencyNote} /></p>
+        </>
+      ) : (
+        <Todo block>session fees, durations and currency. No amounts are shown until the practice owner confirms them.</Todo>
+      )}
+
+      <p class="updated">Fees last updated: {fees.lastUpdated || <Todo>date</Todo>}</p>
+
+      <h2>Payment</h2>
+      <p><Text value={fees.payment} /></p>
+      <p>You will never be asked to send card or bank details by email.</p>
+
+      <h2>Cancellation and rescheduling</h2>
+      <p><Text value={fees.cancellation} /></p>
+
+      {fees.international && (
+        <>
+          <h2>International clients</h2>
+          <p><Text value={fees.international} /></p>
+        </>
+      )}
+
+      <h2 id="how-sessions-work">How sessions work</h2>
+      <dl>
+        <div><dt>Where</dt><dd>Sessions are held virtually. <Text value={hsw.platform} /></dd></div>
+        <div><dt>Joining</dt><dd><Text value={hsw.joining} /></dd></div>
+        <div><dt>Time zones</dt><dd><Text value={hsw.timeZones} /></dd></div>
+        <div><dt>What you need</dt><dd><Text value={hsw.whatYouNeed} /></dd></div>
+        <div><dt>If the connection drops</dt><dd><Text value={hsw.connectionDrops} /></dd></div>
+      </dl>
+
+      <p><a class="btn btn--primary" href={CONTACT_HREF}>Begin a Conversation</a></p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .scroll { overflow-x: auto; max-width: 900px; }
+  table { border-collapse: collapse; width: 100%; background: var(--white); }
+  th, td { text-align: left; padding: 0.75rem; border-bottom: 1px solid #e2dacb; vertical-align: top; }
+  thead th { font-size: 0.9rem; color: var(--deep-sage); }
+  .nowrap { white-space: nowrap; }
+  .updated { margin-top: 1rem; }
+  dl { display: grid; gap: 0.75rem; max-width: 820px; }
+  dl div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.25rem 1rem; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  @media (max-width: 560px) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

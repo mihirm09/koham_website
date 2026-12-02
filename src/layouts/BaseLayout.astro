@@ -1,0 +1,69 @@
+---
+// Fonts are self-hosted (no requests to Google): requirements Section 11.6.
+import '@fontsource/lora/500.css';
+import '@fontsource/lora/600.css';
+import '@fontsource/lato/400.css';
+import '@fontsource/lato/700.css';
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Todo from '../components/Todo.astro';
+import { siteData } from '../lib/data';
+
+interface Props {
+  title: string;
+  description: string;
+  /** false shows a banner saying the page's wording awaits owner approval. */
+  approved?: boolean;
+  /** Structured data object(s) for this page (JSON-LD). */
+  jsonLd?: object;
+  noindex?: boolean;
+}
+
+const { title, description, approved = true, jsonLd, noindex = false } = Astro.props;
+const fullTitle = Astro.url.pathname === '/' ? `${siteData.practiceName} | ${siteData.tagline}` : `${title} | ${siteData.practiceName}`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="theme-color" content="#344B40" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={siteData.practiceName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:locale" content="en_GB" />
+    <meta name="twitter:card" content="summary" />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header />
+    <main id="main" tabindex="-1">
+      {!approved && (
+        <div class="wrap approval">
+          <Todo block>the wording on this page is a draft and awaits approval by the practice owner.</Todo>
+        </div>
+      )}
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>
+
+<style>
+  body { min-height: 100vh; display: flex; flex-direction: column; }
+  main { flex: 1; }
+  main:focus { outline: none; }
+  .approval { padding-top: 1.25rem; }
+</style>

@@ -1,0 +1,156 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Todo from '../components/Todo.astro';
+import Text from '../components/Text.astro';
+import { siteData, homeData } from '../lib/data';
+import { CONTACT_HREF } from '../lib/nav';
+
+const services = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const posts = (await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft))
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+  .slice(0, 3);
+
+// Section 11.5 structured data. ProfessionalService, not a medical type (Section 12).
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  name: siteData.practiceName,
+  slogan: siteData.tagline,
+  description: siteData.description,
+  url: Astro.site?.href,
+  ...(siteData.emailConfirmed ? { email: siteData.email } : {}),
+};
+---
+<BaseLayout title={siteData.practiceName} description={siteData.description} approved={homeData.approachConfirmed} jsonLd={jsonLd}>
+  <!-- 1. Hero -->
+  <section class="hero">
+    <div class="wrap hero-inner">
+      <div class="hero-text">
+        <h1>{siteData.tagline}</h1>
+        <p class="lede">{siteData.statement}</p>
+        <a class="btn btn--primary" href={CONTACT_HREF}>Begin a Conversation</a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet">
+          <circle cx="210" cy="160" r="140" fill="none" stroke="#9BAF9B" stroke-width="1.5" />
+          <circle cx="210" cy="160" r="100" fill="none" stroke="#9BAF9B" stroke-width="1.5" />
+          <circle cx="210" cy="160" r="60" fill="#E6ECE4" />
+          <circle cx="210" cy="160" r="22" fill="#C78F79" />
+          <path d="M40 250 C 120 200, 160 290, 250 240 S 360 220, 390 250" fill="none" stroke="#344B40" stroke-width="2" />
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. Introduction -->
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <h2 class="question">{homeData.introHeading}</h2>
+      <p class="lede">{homeData.introText}</p>
+    </div>
+  </section>
+
+  <!-- 3. The approach -->
+  <section class="section">
+    <div class="wrap two-col">
+      <div>
+        <h2>The approach</h2>
+        <p>{homeData.approachText}</p>
+        <p><a href="/therapeutic-approach/">Read about the therapeutic approach</a></p>
+      </div>
+      <!-- 4. The counselling journey -->
+      <div class="card">
+        <h2>The counselling journey</h2>
+        <ul class="journey">
+          {homeData.journeyPoints.map((p) => <li>{p}</li>)}
+        </ul>
+        <blockquote class="key-message">{homeData.keyMessage}</blockquote>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. About the counsellor -->
+  <section class="section section--white">
+    <div class="wrap two-col">
+      <div class="photo" role="img" aria-label="Photograph of the counsellor, to be supplied">
+        <Todo>professional photograph</Todo>
+      </div>
+      <div>
+        <h2>About the counsellor</h2>
+        <p><Text value={homeData.counsellorIntro} /></p>
+        <p><a href="/meet-the-counsellor/">Meet the counsellor</a></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Services (confirmed only; unconfirmed show a marker) -->
+  <section class="section">
+    <div class="wrap">
+      <h2>Services</h2>
+      <div class="grid">
+        {services.map((s) => (
+          <article class="card">
+            <h3>{s.data.title}</h3>
+            {!s.data.confirmed && <p><Todo>service not yet confirmed</Todo></p>}
+            <p><Text value={s.data.audience} /></p>
+          </article>
+        ))}
+      </div>
+      <p><a href="/services/">All services</a> · <a href="/fees/">Fees and pricing</a></p>
+    </div>
+  </section>
+
+  <!-- 7. Resources -->
+  <section class="section section--white">
+    <div class="wrap">
+      <h2>Resources</h2>
+      {posts.length === 0 ? (
+        <p class="muted">Articles on self-awareness and emotional wellbeing will appear here.</p>
+      ) : (
+        <div class="grid">
+          {posts.map((p) => (
+            <article class="card">
+              <h3><a href={`/blog/${p.id}/`}>{p.data.title}</a></h3>
+              <p>{p.data.description}</p>
+            </article>
+          ))}
+        </div>
+      )}
+      <p><a href="/blog/">Blog and resources</a></p>
+    </div>
+  </section>
+
+  <!-- 8. Contact -->
+  <section class="section section--tint">
+    <div class="wrap narrow">
+      <h2>Begin or continue the conversation</h2>
+      <p>{homeData.contactText}</p>
+      <a class="btn btn--primary" href={CONTACT_HREF}>Begin a Conversation</a>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
+  .hero-inner { display: grid; gap: 2rem; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
+  .hero-art svg { width: 100%; height: auto; max-height: 340px; }
+  .question { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
+  .two-col { display: grid; gap: 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
+  .two-col h2 { margin-top: 0; }
+  .journey { padding-left: 1.2em; }
+  .key-message {
+    margin: 1.25rem 0 0; padding-left: 1rem; border-left: 3px solid var(--sage);
+    font: italic 500 1.15rem/1.5 var(--font-heading);
+  }
+  .photo {
+    aspect-ratio: 4 / 5; max-width: 260px; width: 100%; justify-self: center; border-radius: var(--radius);
+    background: var(--sage-tint); display: grid; place-items: center; padding: 1rem; text-align: center;
+  }
+  .card h3 { margin-top: 0; }
+  @media (max-width: 760px) {
+    .hero-inner, .two-col { grid-template-columns: minmax(0, 1fr); }
+    .hero-art { max-width: 320px; }
+  }
+</style>

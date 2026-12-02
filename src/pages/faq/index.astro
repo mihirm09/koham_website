@@ -1,0 +1,35 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { faqData } from '../../lib/data';
+import { markTodos } from '../../lib/todo-markup.mjs';
+
+// Link mentions of other pages in answers, so the owner can write plain text in the CMS.
+const linkify = (text: string) =>
+  markTodos(text)
+    .replace('Fees and Pricing page', '<a href="/fees/">Fees and Pricing page</a>')
+    .replace('Begin a Conversation page', '<a href="/begin-a-conversation/">Begin a Conversation page</a>')
+    .replace('If You Need Help Now page', '<a href="/help-now/">If You Need Help Now page</a>');
+---
+<BaseLayout title="Frequently Asked Questions" description="Answers to common questions about counselling with Koham, sessions, fees and getting in touch." approved={faqData.approved}>
+  <section class="section">
+    <div class="wrap">
+      <h1>Frequently Asked Questions</h1>
+      <div class="faq">
+        {faqData.items.map((item) => (
+          <details>
+            <summary><h2>{item.question}</h2></summary>
+            <p set:html={linkify(item.answer)} />
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .faq { max-width: var(--measure); }
+  details { border-bottom: 1px solid #e2dacb; }
+  summary { cursor: pointer; padding: 1rem 0; list-style-position: outside; margin-left: 1.25rem; }
+  summary h2 { display: inline; font-size: 1.15rem; margin: 0; }
+  details p { margin: 0 0 1.25rem 1.25rem; }
+</style>

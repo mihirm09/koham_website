@@ -1,0 +1,43 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+---
+<ContentPage id="approach">
+  <figure slot="before" class="approach-map">
+    <figcaption class="visually-hidden">
+      Two broad approaches, Western psychological approaches and an Indian, consciousness-based approach,
+      come together in an eclectic, person-centred approach guided by each person's needs, experiences and context.
+    </figcaption>
+    <div class="stream">
+      <h2>Western psychological approaches</h2>
+      <p>Cognitive Behavioural Therapy (CBT)</p>
+      <p>Humanistic approaches</p>
+    </div>
+    <div class="stream">
+      <h2>Indian and consciousness-based approach</h2>
+      <p>Integral Yoga Psychology (IYP)</p>
+    </div>
+    <svg class="join" viewBox="0 0 600 60" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M150 0 C 150 40, 300 20, 300 60 M450 0 C 450 40, 300 20, 300 60" fill="none" stroke="#9BAF9B" stroke-width="3" vector-effect="non-scaling-stroke" />
+    </svg>
+    <div class="meet">
+      <h2>An eclectic, person-centred approach</h2>
+      <p>Guided by your needs, experiences and context</p>
+    </div>
+  </figure>
+</ContentPage>
+
+<style>
+  .approach-map {
+    margin: 1rem 0 2.5rem; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem 1.25rem; max-width: 760px;
+  }
+  .stream, .meet { background: var(--white); border: 1px solid #e2dacb; border-radius: var(--radius); padding: 1.25rem; }
+  .stream h2, .meet h2 { font-size: 1.15rem; margin: 0 0 0.5rem; }
+  .stream p, .meet p { margin: 0.25rem 0 0; color: var(--deep-sage); }
+  .join { grid-column: 1 / -1; width: 100%; height: 48px; margin: -0.5rem 0; }
+  .meet { grid-column: 1 / -1; justify-self: center; text-align: center; max-width: 420px; border-color: var(--forest); border-width: 2px; }
+  @media (max-width: 560px) {
+    .approach-map { grid-template-columns: minmax(0, 1fr); }
+    .join { display: none; }
+  }
+</style>

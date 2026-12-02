@@ -1,0 +1,16 @@
+{
+  "confirmed": false,
+  "lastUpdated": "",
+  "currencyNote": "[TO CONFIRM: currency or currencies fees are charged in.]",
+  "sessions": [],
+  "payment": "[TO CONFIRM: accepted payment methods and when payment is due. Clients are never asked to send card or bank details by email.]",
+  "cancellation": "[TO CONFIRM: cancellation and rescheduling policy.]",
+  "international": "",
+  "howSessionsWork": {
+    "platform": "[TO CONFIRM: the approved video platform.]",
+    "joining": "The joining link is shared in the agreed email thread after an appointment is confirmed.",
+    "timeZones": "Every appointment time is written with its time zone, for example \"5:00 pm IST\".",
+    "whatYouNeed": "A private space where you will not be overheard, and a stable internet connection.",
+    "connectionDrops": "[TO CONFIRM: what to do if the connection drops during a session.]"
+  }
+}

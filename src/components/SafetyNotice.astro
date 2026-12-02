@@ -1,0 +1,17 @@
+---
+import { HELP_HREF } from '../lib/nav';
+// Requirements Section 9.6: shown next to every email action.
+---
+<aside class="notice safety" aria-label="Privacy and safety">
+  <p>
+    Please avoid including highly sensitive personal, medical or crisis information in your initial email.
+    Email may not be a fully secure channel. This inbox is not monitored as an emergency service. If you or
+    someone else is in immediate danger, contact local emergency services or an appropriate crisis support
+    service in your location.
+  </p>
+  <p><a href={HELP_HREF}>See emergency numbers and crisis services</a></p>
+</aside>
+
+<style>
+  .safety { border-left-color: var(--deep-terracotta); }
+</style>

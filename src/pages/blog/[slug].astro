@@ -1,0 +1,37 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTACT_HREF } from '../../lib/nav';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
+  return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = new Intl.DateTimeFormat('en-GB', { dateStyle: 'long' });
+---
+<BaseLayout title={post.data.title} description={post.data.description} noindex={post.data.draft}>
+  <article class="section">
+    <div class="wrap">
+      <p><a href="/blog/">Blog and Resources</a></p>
+      <h1>{post.data.title}</h1>
+      <p class="muted">
+        <time datetime={post.data.pubDate.toISOString()}>{fmt.format(post.data.pubDate)}</time>
+        {post.data.reviewedOn && <> · Reviewed by the counsellor on {fmt.format(post.data.reviewedOn)}</>}
+      </p>
+      <div class="prose"><Content /></div>
+      <aside class="notice">
+        <p>
+          This article is general information. It does not replace individual counselling.
+          If you would like support, you can <a href={CONTACT_HREF}>begin a conversation by email</a>.
+        </p>
+      </aside>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .notice { margin-top: 2.5rem; }
+</style>

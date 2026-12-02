@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import EmailJourney from '../../components/EmailJourney.astro';
+import Todo from '../../components/Todo.astro';
+import { journeys } from '../../lib/email';
+import { siteData } from '../../lib/data';
+---
+<BaseLayout title="Begin a Conversation" description="Get in touch with Koham Emotional Wellbeing by email, whether you are a new client or arranging your next session.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Begin a Conversation</h1>
+      <p class="lede">
+        Email is the way to get in touch with Koham, for first enquiries and for appointment requests.
+        Choose the option that fits you. Each one prepares an email you can edit before sending.
+      </p>
+      {!siteData.emailConfirmed && <Todo block>the official practice email address. The address below is a placeholder.</Todo>}
+
+      <div class="journeys">
+        {journeys.map((j) => <EmailJourney journey={j} address={siteData.email} />)}
+      </div>
+
+      <section class="next" aria-labelledby="next-heading">
+        <h2 id="next-heading">What happens next</h2>
+        <ol>
+          <li>You send an email.</li>
+          <li>The counsellor reads it and replies personally.</li>
+          <li>An appointment exists only once that reply confirms it. Clicking an email button does not book an appointment.</li>
+        </ol>
+        <p>
+          {siteData.responseTime
+            ? <>You can expect a reply {siteData.responseTime}.</>
+            : <Todo>the agreed response time and the days the inbox is monitored.</Todo>}
+        </p>
+        <p>
+          <strong>If you do not hear back,</strong> check your spam or junk folder first, as first emails are
+          sometimes filtered. Then send your message again.
+        </p>
+        <p>
+          If clicking a button does nothing, your device may not have an email app set up. Copy the address and
+          message instead and send them from your usual email, such as webmail in your browser.
+        </p>
+      </section>
+    </div>
+  </section>
+  <p class="visually-hidden" role="status" aria-live="polite" id="copy-status"></p>
+</BaseLayout>
+
+<script>
+  const status = document.getElementById('copy-status');
+
+  async function copy(text: string): Promise<boolean> {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      // Fallback for browsers without the async clipboard API.
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      let ok = false;
+      try { ok = document.execCommand('copy'); } catch { ok = false; }
+      ta.remove();
+      return ok;
+    }
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('button[data-copy]').forEach((btn) => {
+    btn.hidden = false;
+    const label = btn.textContent ?? '';
+    btn.addEventListener('click', async () => {
+      const ok = await copy(btn.dataset.copy ?? '');
+      const msg = ok ? 'Copied' : 'Copy failed. Please select the text and copy it yourself.';
+      btn.textContent = ok ? 'Copied' : label;
+      if (status) { status.textContent = ''; status.textContent = msg; }
+      window.setTimeout(() => { btn.textContent = label; }, 2500);
+    });
+  });
+</script>
+
+<style>
+  .journeys { display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); align-items: start; margin-top: 1.5rem; }
+  .journeys > * { min-width: 0; }
+  .next { margin-top: 2.5rem; max-width: var(--measure); }
+  .next ol { padding-left: 1.4em; }
+  .next li { margin-bottom: 0.4em; }
+</style>

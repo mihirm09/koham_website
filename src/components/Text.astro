@@ -1,0 +1,8 @@
+---
+// Renders a CMS-supplied plain string, highlighting any [TO CONFIRM: ...] placeholder.
+import { markTodos } from '../lib/todo-markup.mjs';
+interface Props { value: string; as?: 'span' | 'p' }
+const { value, as = 'span' } = Astro.props;
+const Tag = as;
+---
+<Tag set:html={markTodos(value)} />

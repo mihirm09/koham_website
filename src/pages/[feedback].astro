@@ -1,0 +1,36 @@
+---
+// Client Feedback (Section 8.9). The page is generated only when at least one
+// entry has consentConfirmed: true; otherwise no page and no footer link exist.
+import { render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getPublishedFeedback } from '../lib/feedback';
+
+export async function getStaticPaths() {
+  const items = await getPublishedFeedback();
+  return items.length ? [{ params: { feedback: 'client-feedback' }, props: { items } }] : [];
+}
+
+const { items } = Astro.props;
+const rendered = await Promise.all(items.map(async (i) => ({ ...i, Content: (await render(i)).Content })));
+---
+<BaseLayout title="Client Feedback" description="Feedback shared by clients, with their consent.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Client Feedback</h1>
+      <p class="lede">Shared with permission. Individual experiences vary.</p>
+      <div class="grid">
+        {rendered.map((f) => (
+          <figure class="card">
+            <blockquote><f.Content /></blockquote>
+            <figcaption class="muted">{f.data.attribution}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  figure { margin: 0; }
+  blockquote { margin: 0 0 0.75rem; font: italic 500 1.1rem/1.55 var(--font-heading); }
+</style>

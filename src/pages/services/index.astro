@@ -1,0 +1,44 @@
+---
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Todo from '../../components/Todo.astro';
+import Text from '../../components/Text.astro';
+import { CONTACT_HREF } from '../../lib/nav';
+
+const entries = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
+const services = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
+---
+<BaseLayout title="Services" description="Counselling services offered by Koham Emotional Wellbeing, delivered virtually.">
+  <section class="section">
+    <div class="wrap">
+      <h1>Services</h1>
+      <p class="lede">All sessions are held virtually. Fees for every service are listed in one place on the <a href="/fees/">Fees and Pricing</a> page.</p>
+
+      {services.map((s) => (
+        <article class="card service" id={s.id}>
+          <h2>{s.data.title}</h2>
+          {!s.data.confirmed && <Todo block>this service is not yet confirmed and will not be published until it is.</Todo>}
+          <div class="prose"><s.Content /></div>
+          <dl>
+            <div><dt>Who it may suit</dt><dd><Text value={s.data.audience} /></dd></div>
+            <div><dt>What sessions involve</dt><dd><Text value={s.data.involves} /></dd></div>
+            <div><dt>Session length</dt><dd><Text value={s.data.duration} /></dd></div>
+            <div><dt>How sessions are held</dt><dd><Text value={s.data.delivery} /></dd></div>
+            <div><dt>Fees</dt><dd><a href="/fees/">See Fees and Pricing</a></dd></div>
+            <div><dt>How to enquire</dt><dd><a href={CONTACT_HREF}>Begin a Conversation by email</a></dd></div>
+          </dl>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .service { margin-bottom: 1.5rem; max-width: 820px; }
+  .service h2 { margin-top: 0; }
+  dl { display: grid; gap: 0.75rem; margin: 1rem 0 0; }
+  dl div { display: grid; grid-template-columns: minmax(0, 12rem) minmax(0, 1fr); gap: 0.25rem 1rem; }
+  dt { font-weight: 700; }
+  dd { margin: 0; }
+  @media (max-width: 560px) { dl div { grid-template-columns: minmax(0, 1fr); } }
+</style>

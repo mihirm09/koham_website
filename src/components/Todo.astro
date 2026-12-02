@@ -1,0 +1,8 @@
+---
+// Visible marker for content the practice owner has not yet supplied or approved.
+// `npm run build:release` fails while any of these appear on the built site.
+interface Props { block?: boolean }
+const { block = false } = Astro.props;
+const Tag = block ? 'div' : 'span';
+---
+<Tag data-todo>[TO CONFIRM: <slot />]</Tag>

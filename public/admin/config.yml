@@ -1,0 +1,157 @@
+# Decap CMS configuration: the owner's editor at /admin/.
+#
+# Editorial workflow (requirements 11.1): every change is saved as a Draft, moved to
+# "In review" (which produces a preview deploy), and goes live only when the owner
+# clicks Publish.
+#
+# Hosting is still an open decision (Appendix C, item 14). The GitHub backend below
+# works with any static host. Replace `repo` once the repository exists. For local
+# editing without GitHub, run `npm run cms` alongside `npm run dev` and open
+# http://localhost:4321/admin/.
+
+backend:
+  name: github
+  repo: OWNER/koham-website # TO SET: GitHub repository that holds this site
+  branch: main
+local_backend: true
+
+publish_mode: editorial_workflow
+site_url: https://example.com # TO SET: production URL
+media_folder: public/images/uploads
+public_folder: /images/uploads
+
+collections:
+  - name: settings
+    label: Site settings
+    editor: { preview: false }
+    files:
+      - name: site
+        label: Practice details and email
+        file: src/content/data/site.json
+        fields:
+          - { name: practiceName, label: Practice name, widget: string }
+          - { name: tagline, label: Tagline, widget: string }
+          - { name: statement, label: Supporting statement, widget: text }
+          - { name: description, label: Search description (home page), widget: text }
+          - { name: email, label: Official practice email address, widget: string, hint: "Used on every page and in both email buttons." }
+          - { name: emailConfirmed, label: Email address confirmed, widget: boolean }
+          - { name: responseTime, label: Expected response time, widget: string, required: false, hint: 'Leave empty until agreed. Shown as "You can expect a reply …", e.g. "within two working days".' }
+      - name: home
+        label: Home page
+        file: src/content/data/home.json
+        fields:
+          - { name: introHeading, label: Introduction heading, widget: string }
+          - { name: introText, label: Introduction text, widget: text }
+          - { name: approachText, label: Approach summary, widget: text }
+          - { name: approachConfirmed, label: Home page wording approved, widget: boolean }
+          - { name: journeyPoints, label: Counselling journey points, widget: list, field: { name: point, label: Point, widget: string } }
+          - { name: keyMessage, label: Key message, widget: text }
+          - { name: counsellorIntro, label: Counsellor introduction, widget: text }
+          - { name: contactText, label: Contact invitation, widget: text }
+      - name: fees
+        label: Fees and sessions
+        file: src/content/data/fees.json
+        fields:
+          - { name: confirmed, label: Fees confirmed (show amounts), widget: boolean, hint: "No amounts appear on the site until this is on." }
+          - { name: lastUpdated, label: Fees last updated, widget: string, required: false, hint: "e.g. 2 December 2026" }
+          - { name: currencyNote, label: Currency note, widget: text }
+          - name: sessions
+            label: Session types
+            widget: list
+            required: false
+            fields:
+              - { name: name, label: Session, widget: string }
+              - { name: duration, label: Duration, widget: string }
+              - { name: fee, label: Fee (with currency), widget: string }
+              - { name: covers, label: What it covers, widget: text }
+          - { name: payment, label: Payment arrangements, widget: text }
+          - { name: cancellation, label: Cancellation and rescheduling, widget: text }
+          - { name: international, label: International clients (leave empty until confirmed), widget: text, required: false }
+          - name: howSessionsWork
+            label: How sessions work
+            widget: object
+            fields:
+              - { name: platform, label: Video platform, widget: text }
+              - { name: joining, label: Joining instructions, widget: text }
+              - { name: timeZones, label: Time zones, widget: text }
+              - { name: whatYouNeed, label: What you need, widget: text }
+              - { name: connectionDrops, label: If the connection drops, widget: text }
+      - name: helplines
+        label: Crisis helplines
+        file: src/content/data/helplines.json
+        fields:
+          - { name: lastVerified, label: Numbers last verified, widget: string, required: false, hint: "Update every time you check the numbers (at least twice a year)." }
+          - { name: outsideNote, label: Note for other countries, widget: text }
+          - name: countries
+            label: Countries
+            widget: list
+            fields:
+              - { name: country, label: Country, widget: string }
+              - name: services
+                label: Services
+                widget: list
+                fields:
+                  - { name: name, label: Service name, widget: string }
+                  - { name: number, label: Phone number, widget: string }
+                  - { name: description, label: Description, widget: text }
+                  - { name: verified, label: Verified by the owner, widget: boolean }
+      - name: faq
+        label: Frequently asked questions
+        file: src/content/data/faq.json
+        fields:
+          - { name: approved, label: All answers approved by the counsellor, widget: boolean }
+          - name: items
+            label: Questions
+            widget: list
+            fields:
+              - { name: question, label: Question, widget: string }
+              - { name: answer, label: Answer, widget: text }
+
+  - name: pages
+    label: Pages
+    files:
+      - { name: about, label: About Koham, file: src/content/pages/about.md, fields: &pagefields [{ name: title, label: Title, widget: string }, { name: description, label: Search description, widget: text }, { name: approved, label: Wording approved, widget: boolean }, { name: body, label: Content, widget: markdown }] }
+      - { name: counsellor, label: Meet the Counsellor, file: src/content/pages/counsellor.md, fields: *pagefields }
+      - { name: approach, label: Therapeutic Approach, file: src/content/pages/approach.md, fields: *pagefields }
+      - { name: help, label: If You Need Help Now (intro), file: src/content/pages/help.md, fields: *pagefields }
+      - { name: privacy, label: Privacy Policy, file: src/content/pages/privacy.md, fields: *pagefields }
+      - { name: terms, label: Terms of Use and Disclaimer, file: src/content/pages/terms.md, fields: *pagefields }
+
+  - name: services
+    label: Services
+    folder: src/content/services
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Service name, widget: string }
+      - { name: order, label: Order, widget: number, default: 100 }
+      - { name: confirmed, label: Confirmed by the counsellor, widget: boolean, default: false }
+      - { name: audience, label: Who it may suit, widget: text }
+      - { name: involves, label: What sessions involve, widget: text }
+      - { name: duration, label: Session length, widget: string }
+      - { name: delivery, label: How sessions are held, widget: text }
+      - { name: body, label: Description, widget: markdown }
+
+  - name: blog
+    label: Blog articles
+    folder: src/content/blog
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { name: title, label: Title, widget: string }
+      - { name: description, label: Summary, widget: text }
+      - { name: pubDate, label: Publish date, widget: datetime, date_format: "D MMMM YYYY", time_format: false }
+      - { name: reviewedOn, label: Reviewed by the counsellor on, widget: datetime, date_format: "D MMMM YYYY", time_format: false, required: false }
+      - { name: draft, label: Draft (hide from the site), widget: boolean, default: false }
+      - { name: body, label: Article, widget: markdown }
+
+  - name: feedback
+    label: Client feedback
+    folder: src/content/feedback
+    create: true
+    slug: "{{year}}-{{month}}-{{day}}-{{hour}}{{minute}}"
+    fields:
+      - { name: attribution, label: Attribution, widget: string, default: "A client", hint: "Never include identifying details without explicit permission." }
+      - { name: consentConfirmed, label: Explicit, informed consent confirmed, widget: boolean, default: false, hint: "The page appears only when at least one entry is confirmed." }
+      - { name: order, label: Order, widget: number, default: 100 }
+      - { name: body, label: Feedback, widget: markdown }

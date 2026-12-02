@@ -1,0 +1,23 @@
+{
+  "lastVerified": "",
+  "outsideNote": "If you are outside India, call your local emergency number.",
+  "countries": [
+    {
+      "country": "India",
+      "services": [
+        {
+          "name": "Emergency services",
+          "number": "112",
+          "description": "National emergency number for police, fire and ambulance.",
+          "verified": false
+        },
+        {
+          "name": "Tele-MANAS",
+          "number": "14416",
+          "description": "Government of India mental health helpline.",
+          "verified": false
+        }
+      ]
+    }
+  ]
+}

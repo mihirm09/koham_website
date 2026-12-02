@@ -1,0 +1,63 @@
+---
+import { siteData } from '../lib/data';
+import { navGroups, CONTACT_HREF, HELP_HREF, FEEDBACK_HREF } from '../lib/nav';
+import { getPublishedFeedback } from '../lib/feedback';
+
+const hasFeedback = (await getPublishedFeedback()).length > 0;
+const links = navGroups.flatMap((g) => ('links' in g ? g.links : [g]));
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="crisis">
+    <div class="wrap">
+      <p>
+        <strong>This is not an emergency service.</strong>{' '}If you are in immediate danger,{' '}<a href={HELP_HREF}>get help now</a>.
+      </p>
+    </div>
+  </div>
+
+  <div class="wrap cols">
+    <div>
+      <p class="name">{siteData.practiceName}</p>
+      <p class="muted">{siteData.tagline}</p>
+      <p>
+        Email: <span class="email">{siteData.email}</span>
+      </p>
+      <p><a href={CONTACT_HREF}>Begin a Conversation</a></p>
+    </div>
+
+    <nav aria-label="Footer: site">
+      <ul>
+        {links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <nav aria-label="Footer: help and legal">
+      <ul>
+        <li><a href={HELP_HREF}>If You Need Help Now</a></li>
+        <li><a href="/privacy-policy/">Privacy Policy</a></li>
+        <li><a href="/terms/">Terms of Use and Disclaimer</a></li>
+        {hasFeedback && <li><a href={FEEDBACK_HREF}>Client Feedback</a></li>}
+      </ul>
+    </nav>
+  </div>
+
+  <div class="wrap legal">
+    <p class="muted">© {year} {siteData.practiceName}. General information on this site does not replace individual counselling.</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer { background: var(--white); border-top: 1px solid #e2dacb; margin-top: auto; }
+  .crisis { background: var(--forest); color: var(--white); }
+  .crisis p { margin: 0; padding-block: 0.9rem; }
+  .crisis a { color: var(--white); font-weight: 700; }
+  .crisis a:focus-visible { outline-color: var(--white); }
+  .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); padding-block: 2.5rem 1rem; }
+  .cols > * { min-width: 0; }
+  .name { font: 600 1.25rem var(--font-heading); margin-bottom: 0.25rem; }
+  .email { font-weight: 700; overflow-wrap: anywhere; user-select: all; }
+  ul { list-style: none; padding: 0; margin: 0; }
+  li { margin-bottom: 0.5rem; }
+  .legal { padding-bottom: 2rem; font-size: 0.9rem; }
+</style>

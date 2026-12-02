@@ -1,0 +1,22 @@
+{
+  "approved": false,
+  "items": [
+    { "question": "What is counselling at Koham?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "What does \"Who am I?\" mean in the context of Koham?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "What is an eclectic, person-centred approach?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "What is Integral Yoga Psychology?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "How do CBT and Integral Yoga Psychology complement each other?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "Are sessions conducted online?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "How long is each session?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "What are the fees?", "answer": "Fees are listed on the Fees and Pricing page." },
+    { "question": "How can I request an appointment?", "answer": "By email. The Begin a Conversation page has a ready-made message for new and existing clients. An appointment is confirmed only when the counsellor replies by email." },
+    { "question": "How does a new client get started?", "answer": "[TO CONFIRM: answer to be written and approved by the counsellor.]" },
+    { "question": "Can international clients request sessions?", "answer": "[TO CONFIRM: depends on the countries the practice serves and the counsellor's registration.]" },
+    { "question": "What happens after I send an email?", "answer": "The counsellor reads your email and replies personally. An appointment exists only once that reply confirms it." },
+    { "question": "What if I do not hear back?", "answer": "First check your spam or junk folder, as first emails are sometimes filtered. Then send your message again. [TO CONFIRM: the agreed response time.]" },
+    { "question": "What is the cancellation policy?", "answer": "[TO CONFIRM: cancellation and rescheduling policy.]" },
+    { "question": "Is email suitable for sharing sensitive information?", "answer": "Email may not be a fully secure channel. Please avoid including highly sensitive personal, medical or crisis information in your initial email." },
+    { "question": "What should I do if I am in crisis?", "answer": "This practice is not an emergency service and the inbox is not monitored for emergencies. If you or someone else is in immediate danger, contact local emergency services or a crisis support service. The If You Need Help Now page lists numbers you can call." },
+    { "question": "Do you work with young people?", "answer": "[TO CONFIRM: depends on the owner's decision about clients under 18.]" }
+  ]
+}

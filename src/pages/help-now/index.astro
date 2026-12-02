@@ -1,0 +1,51 @@
+---
+import ContentPage from '../../layouts/ContentPage.astro';
+import Todo from '../../components/Todo.astro';
+import { helplineData as h } from '../../lib/data';
+
+// tel: links are permitted on this page only (requirements 9.1 and 9.7):
+// these are independent safety services, not channels for reaching the practice.
+const tel = (n: string) => `tel:${n.replace(/[^\d+]/g, '')}`;
+---
+<ContentPage id="help">
+  {h.countries.map((c) => (
+    <section class="country" aria-labelledby={`c-${c.country}`}>
+      <h2 id={`c-${c.country}`}>{c.country}</h2>
+      <ul class="lines">
+        {c.services.map((s) => (
+          <li class="line">
+            <div>
+              <p class="name">{s.name}</p>
+              <p class="desc">{s.description}</p>
+              {!s.verified && <Todo>number to be verified by the practice owner before publication</Todo>}
+            </div>
+            <a class="number" href={tel(s.number)} aria-label={`Call ${s.name} on ${s.number.split('').join(' ')}`}>{s.number}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="outside"><strong>{h.outsideNote}</strong></p>
+  <p class="muted">
+    Numbers last verified: {h.lastVerified || <Todo>date of the owner's most recent check</Todo>}
+  </p>
+</ContentPage>
+
+<style>
+  .country { max-width: var(--measure); }
+  .lines { list-style: none; padding: 0; margin: 0 0 1.5rem; }
+  .line {
+    display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap;
+    background: var(--white); border-radius: var(--radius); padding: 1rem 1.25rem; margin-bottom: 0.75rem;
+    border-left: 4px solid var(--deep-terracotta);
+  }
+  .line > div { min-width: 0; flex: 1 1 14rem; }
+  .line p { margin: 0; }
+  .name { font-weight: 700; font-size: 1.1rem; }
+  .desc { color: var(--deep-sage); }
+  .number {
+    font: 700 1.6rem/1 var(--font-body); font-variant-numeric: tabular-nums; white-space: nowrap;
+    min-height: 44px; display: inline-flex; align-items: center;
+  }
+  .outside { font-size: 1.1rem; }
+</style>
