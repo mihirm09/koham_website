@@ -70,8 +70,8 @@ Manual checks from Section 15 still apply: mail apps (9.4), a screen reader, a d
 
 - Palette tokens from Section 4.6 are in `src/styles/global.css`. Text never sits on Sage. Links are always underlined. Focus rings are Forest Green. Text panels use a sage tint at 7.85:1.
 - Fonts (Lora and Lato) are self-hosted via Fontsource. Nothing is requested from Google.
-- No analytics or cookies yet. That decision is the owner's (11.6). Cookieless analytics is recommended.
-- `public/_headers` sets HSTS, a strict CSP (no inline scripts or styles), `no-referrer` and a locked-down Permissions-Policy. It works on Netlify and Cloudflare Pages.
+- **Analytics:** cookieless Cloudflare Web Analytics, so no cookie banner is needed. It loads only once `cloudflareAnalyticsToken` is set in Site settings, and never on the If You Need Help Now page. Use the **manual JS snippet** token from the Cloudflare dashboard, and do *not* turn on automatic injection for the Pages project, because that would also track the help page. Limitation: it counts page views, referrers and Core Web Vitals, not clicks on the email buttons (11.6).
+- **Hosting is Cloudflare Pages.** `public/_headers` sets HSTS, a strict CSP (no inline scripts or styles; the analytics beacon is the only third-party script allowed), `no-referrer` and a locked-down Permissions-Policy. The `/admin/*` rule detaches the site-wide CSP with `! Content-Security-Policy` before setting its own, because Cloudflare joins duplicate headers.
 - Copy buttons stay hidden without JavaScript and announce "Copied" to screen readers.
 - Helpline numbers are tap-to-call. This is the only place `tel:` links appear.
 - Copy uses neutral voice ("the counsellor") until Appendix C item 2 (I or we) is settled.

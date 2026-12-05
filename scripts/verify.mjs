@@ -52,7 +52,8 @@ const banned = [
   [/sms:/i, 'SMS link'],
   [/googletagmanager|google-analytics|gtag\(|facebook\.net|fbq\(|connect\.facebook|hotjar|clarity\.ms|doubleclick|fullstory|mouseflow|tiktok|linkedin\.com\/px/i, 'tracking or advertising tag'],
   [/fonts\.googleapis|fonts\.gstatic/i, 'third-party fonts'],
-  [/<script[^>]+src="https?:/i, 'third-party script'],
+  // The only permitted third-party script is the cookieless Cloudflare Web Analytics beacon.
+  [/<script[^>]+src="https?:(?!\/\/static\.cloudflareinsights\.com\/beacon\.min\.js")/i, 'third-party script other than Cloudflare Web Analytics'],
 ];
 for (const p of pages) {
   for (const [re, name] of banned) check(!re.test(p.html), `No ${name}`, p.path);
@@ -86,6 +87,15 @@ if (contact) {
   check((contact.html.match(/data-copy=/g) || []).length === journeys.length * 2, 'Copy address and copy message buttons for each journey');
   check(/An appointment exists only once that reply confirms it/.test(contact.html), 'States that only the counsellor\'s reply confirms an appointment');
   check(/check your spam/i.test(text(contact.html)), '"If you do not hear back" guidance');
+  // Section 12 items 4 and 6, linked from the contact page (review finding 17).
+  const privacy = page('/privacy-policy/');
+  for (const anchor of ['how-email-correspondence-is-handled', 'confidentiality-and-its-limits']) {
+    check(
+      contact.html.includes(`href="/privacy-policy/#${anchor}"`) && !!privacy?.html.includes(`id="${anchor}"`),
+      'Contact page links to Privacy Policy section',
+      anchor,
+    );
+  }
 }
 
 // 6. Help page lists numbers and a verification date line.
@@ -94,6 +104,14 @@ if (help) {
   check(/href="tel:\d+/.test(help.html), 'Help page has tap-to-call numbers');
   check(/independent/i.test(text(help.html)), 'Help page says services are independent of Koham');
   check(/Numbers last verified/.test(help.html), 'Help page shows a "last verified" line');
+}
+
+// 6b. Analytics (11.6): cookieless beacon only, never on the help page, allowed by the CSP.
+const BEACON = 'static.cloudflareinsights.com/beacon.min.js';
+if (help) check(!help.html.includes('cloudflareinsights'), 'Help page is never tracked');
+if (pages.some((p) => p.html.includes(BEACON))) {
+  const headers = existsSync(join(DIST, '_headers')) ? readFileSync(join(DIST, '_headers'), 'utf8') : '';
+  check(/script-src[^;\n]*https:\/\/static\.cloudflareinsights\.com/.test(headers) && /connect-src[^;\n]*https:\/\/cloudflareinsights\.com/.test(headers), 'CSP allows the analytics beacon');
 }
 
 // 7. Client Feedback hidden unless consented feedback exists (Section 8.9).

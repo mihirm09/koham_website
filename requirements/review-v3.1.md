@@ -9,6 +9,40 @@ Each item gives the problem, then the proposed wording. Words to add are in **bo
 
 Priority follows Appendix A: **High** = fix before the build starts, **Medium** = fix before launch, **Low** = polish.
 
+## Decision record
+
+Verdicts are from Rishi's review comments on the shared review page (5 December 2026). "Doc" means the fix belongs in the next revision of the requirements document. "Site" means it is built into the website repository.
+
+| # | Finding | Decision | Where | Status |
+|---|---|---|---|---|
+| 1 | Text on Sage backgrounds | Accepted | Site | Done |
+| 2 | Underlined links | Accepted | Site | Done |
+| 3 | Focus indicator colour | Accepted | Site | Done |
+| 4 | SPF, DKIM, DMARC, registrar 2FA | **Needs explanation.** Rishi asked Mihir to recommend. | Owner setup | Waiting on the email provider choice (Appendix C, item 7) |
+| 5 | Crisis page launch minimum | Accepted | Site | Done. Numbers await owner verification. |
+| 6 | Tap-to-call helplines | *Not yet reviewed* | Site | Built. Needs sign-off. |
+| 7 | Self-hosted fonts | Accepted ("if not too much hassle") | Site | Done |
+| 8 | Cookieless analytics | Accepted ("if not too much hassle") | Site | Done: Cloudflare Web Analytics, help page excluded. Needs the token from Cloudflare. Does not count email-button clicks. |
+| 9 | Under-18 cross-reference | Accepted | Doc | For v3.2 |
+| 10 | Appendix C #4 reference | Accepted | Doc | For v3.2 |
+| 11 | Change log #26 reference | Accepted | Doc | For v3.2 |
+| 12 | Change log #33 count | Accepted | Doc | For v3.2 |
+| 13 | IYP wording rule | *Not yet reviewed* | Doc + Site | Hedged draft on the site. Needs counsellor wording. |
+| 14 | Single owner checklist | Accepted | Doc | For v3.2 |
+| 15 | Remove v3.0 references | Accepted | Doc | For v3.2 |
+| 16 | "How sessions work" page | Accepted | Site | Done (Fees page) |
+| 17 | Confidentiality and email handling | Accepted | Site | Done: Privacy Policy sections, linked from Begin a Conversation |
+| 18 | 404 page | Accepted | Site | Done |
+| 19 | Lab performance targets | *Not yet reviewed* | Doc | — |
+| 20 | Missing acceptance rows | *Not yet reviewed* | Doc + Site | Most are automated in `scripts/verify.mjs` |
+| 21 | Copy buttons and screen readers | *Not yet reviewed* | Site | Built |
+| 22 | ProfessionalService structured data | *Not yet reviewed* | Site | Built |
+| 23 | Pick one body font | *Not yet reviewed* | Doc + Site | Lato used |
+| 24 | Name the Android mail apps | *Not yet reviewed* | Doc | — |
+| 25 | Article review date | *Not yet reviewed* | Site | Built (optional field) |
+| 26 | Legal text deadline | *Not yet reviewed* | Doc | — |
+| 27 | Security for a non-WordPress CMS | *Not yet reviewed* | Site | Built (`public/_headers`) |
+
 ---
 
 ## A. High priority

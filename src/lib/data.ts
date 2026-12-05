@@ -15,6 +15,8 @@ const site = z.object({
   email: z.string().includes('@'),
   emailConfirmed: z.boolean(),
   responseTime: z.string(),
+  /** Cloudflare Web Analytics site token. Empty means no analytics script at all. */
+  cloudflareAnalyticsToken: z.string().default(''),
   description: z.string(),
 });
 

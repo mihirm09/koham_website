@@ -9,6 +9,7 @@ import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Todo from '../components/Todo.astro';
 import { siteData } from '../lib/data';
+import { HELP_HREF } from '../lib/nav';
 
 interface Props {
   title: string;
@@ -23,6 +24,11 @@ interface Props {
 const { title, description, approved = true, jsonLd, noindex = false } = Astro.props;
 const fullTitle = Astro.url.pathname === '/' ? `${siteData.practiceName} | ${siteData.tagline}` : `${title} | ${siteData.practiceName}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
+
+// Cookieless Cloudflare Web Analytics (requirement 11.6, review finding 8).
+// Never loaded on the crisis help page: those visits are not tracked at all.
+const analyticsToken = siteData.cloudflareAnalyticsToken.trim();
+const loadAnalytics = analyticsToken !== '' && Astro.url.pathname !== HELP_HREF;
 ---
 <!doctype html>
 <html lang="en">
@@ -45,6 +51,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta name="twitter:card" content="summary" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {loadAnalytics && (
+      <script is:inline defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: analyticsToken })}></script>
+    )}
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>

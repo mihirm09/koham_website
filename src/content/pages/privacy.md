@@ -4,7 +4,7 @@ description: How Koham Emotional Wellbeing handles personal information, cookies
 approved: false
 ---
 
-[TO CONFIRM: the full Privacy Policy, drafted by the owner or a legal adviser (requirements Section 13.1). It must match what the site actually does. Notes for the drafter, true of the current build: the site sets no cookies, runs no analytics, loads no third-party fonts, scripts or embeds, has no forms, and stores no email content.]
+[TO CONFIRM: the full Privacy Policy, drafted by the owner or a legal adviser (requirements Section 13.1). It must match what the site actually does. Notes for the drafter, true of the current build: the site sets no cookies and has no forms. It stores no email content. It loads no third-party fonts or embeds. The only third-party script is Cloudflare Web Analytics, once its token is set: it is cookieless, does not use fingerprinting, records aggregate page views, referrers and performance, and is not loaded on the If You Need Help Now page. The site is hosted on Cloudflare Pages.]
 
 ## Who is responsible for your information
 

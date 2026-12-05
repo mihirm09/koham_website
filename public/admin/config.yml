@@ -36,6 +36,7 @@ collections:
           - { name: email, label: Official practice email address, widget: string, hint: "Used on every page and in both email buttons." }
           - { name: emailConfirmed, label: Email address confirmed, widget: boolean }
           - { name: responseTime, label: Expected response time, widget: string, required: false, hint: 'Leave empty until agreed. Shown as "You can expect a reply …", e.g. "within two working days".' }
+          - { name: cloudflareAnalyticsToken, label: Cloudflare Web Analytics token, widget: string, required: false, hint: "From Cloudflare dashboard > Web Analytics > Add a site > manual JS snippet. Leave empty for no analytics. Do not also turn on automatic injection." }
       - name: home
         label: Home page
         file: src/content/data/home.json
