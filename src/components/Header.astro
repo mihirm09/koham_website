@@ -1,13 +1,21 @@
 ---
 import { navGroups, CONTACT_HREF } from '../lib/nav';
+import brand from '../lib/brand.json';
 
 const path = Astro.url.pathname;
 const isCurrent = (href: string) => path === href;
+// PROVISIONAL logo (avagraha path + bilingual wordmark), pending the counsellor's
+// decision. Regenerate with `node scripts/brand/build-logo.mjs`.
+const LOGO_H = 40;
+const LOGO_W = Math.round((LOGO_H * brand.header.W) / brand.header.H);
+// --brand-sub-indent (src/styles/brand.generated.css) starts "Emotional Wellbeing"
+// under the K of Koham. It is a stylesheet value, not an inline style, so the CSP holds.
+import '../styles/brand.generated.css';
 ---
 <header class="site-header">
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Koham Emotional Wellbeing, home">
-      <span class="brand-name">Koham</span>
+      <img class="brand-logo" src="/brand/koham-lockup-header.svg" width={LOGO_W} height={LOGO_H} alt="" />
       <span class="brand-sub">Emotional Wellbeing</span>
     </a>
 
@@ -76,9 +84,10 @@ const isCurrent = (href: string) => path === href;
 <style>
   .site-header { background: var(--white); border-bottom: 1px solid #e2dacb; }
   .bar { display: flex; align-items: center; gap: 1rem 1.5rem; flex-wrap: wrap; padding-block: 0.75rem; }
-  .brand { display: flex; flex-direction: column; text-decoration: none; color: var(--forest); line-height: 1.1; margin-right: auto; }
-  .brand-name { font: 600 1.6rem/1 var(--font-heading); }
-  .brand-sub { font-size: 0.8rem; color: var(--deep-sage); letter-spacing: 0.02em; }
+  .brand { display: inline-flex; flex-direction: column; gap: 2px; text-decoration: none; color: var(--forest); line-height: 1.1; margin-right: auto; }
+  .brand-logo { display: block; width: auto; height: 40px; }
+  /* 13px Deep Sage on white: 5.85:1. Real text, so it stays legible at any size. */
+  .brand-sub { font-size: 0.8125rem; color: var(--deep-sage); letter-spacing: 0.02em; padding-left: var(--brand-sub-indent, 0); }
   .nav-list { list-style: none; margin: 0; padding: 0; display: flex; gap: 0.25rem; align-items: center; }
   .nav-list > li { position: relative; }
   .nav-link, summary {
@@ -116,6 +125,7 @@ const isCurrent = (href: string) => path === href;
   }
   @media (max-width: 480px) {
     .brand-sub { display: none; }
+    .brand-logo { height: 32px; }
     .cta { padding-inline: 0.9rem; font-size: 0.95rem; }
   }
 </style>

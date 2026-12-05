@@ -10,6 +10,7 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/verify.mjs",
     "build:release": "astro build && node scripts/verify.mjs --release",
+    "build:cloudflare": "node scripts/cloudflare-build.mjs",
     "preview": "astro preview",
     "verify": "node scripts/verify.mjs",
     "verify:release": "node scripts/verify.mjs --release",

@@ -3,10 +3,12 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { unified } from '@astrojs/markdown-remark';
 import { rehypeTodo } from './src/lib/todo-markup.mjs';
+import { SITE_URL } from './src/lib/deploy.mjs';
 
 // The production domain is still to be confirmed (requirements, Section 17).
-// Set SITE_URL in the hosting environment once it is known.
-const site = process.env.SITE_URL || 'https://example.com';
+// Set SITE_URL in the Cloudflare Pages environment once it is known.
+// See src/lib/deploy.mjs and docs/deploy-cloudflare.md.
+const site = SITE_URL;
 
 export default defineConfig({
   site,

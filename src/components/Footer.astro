@@ -2,10 +2,14 @@
 import { siteData } from '../lib/data';
 import { navGroups, CONTACT_HREF, HELP_HREF, FEEDBACK_HREF } from '../lib/nav';
 import { getPublishedFeedback } from '../lib/feedback';
+import brand from '../lib/brand.json';
 
 const hasFeedback = (await getPublishedFeedback()).length > 0;
 const links = navGroups.flatMap((g) => ('links' in g ? g.links : [g]));
 const year = new Date().getFullYear();
+// PROVISIONAL full lockup, large enough for "Who am I?" and the descriptor to read.
+const LOCKUP_H = 84;
+const LOCKUP_W = Math.round((LOCKUP_H * brand.full.W) / brand.full.H);
 ---
 <footer class="site-footer">
   <div class="crisis">
@@ -18,7 +22,7 @@ const year = new Date().getFullYear();
 
   <div class="wrap cols">
     <div>
-      <p class="name">{siteData.practiceName}</p>
+      <img class="lockup" src="/brand/koham-lockup.svg" width={LOCKUP_W} height={LOCKUP_H} alt={`${siteData.practiceName}. कोऽहम्, Who am I?`} />
       <p class="muted">{siteData.tagline}</p>
       <p>
         Email: <span class="email">{siteData.email}</span>
@@ -55,7 +59,8 @@ const year = new Date().getFullYear();
   .crisis a:focus-visible { outline-color: var(--white); }
   .cols { display: grid; gap: 2rem; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); padding-block: 2.5rem 1rem; }
   .cols > * { min-width: 0; }
-  .name { font: 600 1.25rem var(--font-heading); margin-bottom: 0.25rem; }
+  .lockup { display: block; max-width: 100%; height: auto; margin-bottom: 0.75rem; }
+  @media (min-width: 900px) { .cols { grid-template-columns: minmax(0, 1.5fr) repeat(2, minmax(0, 1fr)); } }
   .email { font-weight: 700; overflow-wrap: anywhere; user-select: all; }
   ul { list-style: none; padding: 0; margin: 0; }
   li { margin-bottom: 0.5rem; }

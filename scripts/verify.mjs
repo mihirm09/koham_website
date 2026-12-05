@@ -8,6 +8,7 @@
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
 import { journeys } from '../src/lib/email.ts';
+import { INDEXABLE } from '../src/lib/deploy.mjs';
 
 const RELEASE = process.argv.includes('--release');
 const DIST = new URL('../dist/', import.meta.url).pathname;
@@ -41,6 +42,17 @@ for (const r of required) check(!!page(r), 'Page exists', r);
 for (const p of pages) {
   check(p.html.includes('href="/begin-a-conversation/"') && p.html.includes('Begin a Conversation'), 'Header contact button', p.path);
   check(/This is not an emergency service/.test(p.html) && p.html.includes('href="/help-now/"'), 'Footer crisis line', p.path);
+}
+
+// 2b. Brand assets (provisional logo): sized images, correct alt text, icons present.
+for (const p of pages) {
+  check(/<a class="brand"[^>]*aria-label="[^"]+"[^>]*>\s*<img[^>]+src="\/brand\/koham-lockup-header\.svg"[^>]+width="\d+"[^>]+height="\d+"[^>]+alt=""/.test(p.html), 'Header logo is sized and labelled by its link', p.path);
+  check(/<img[^>]+src="\/brand\/koham-lockup\.svg"[^>]+alt="[^"]+"/.test(p.html), 'Footer logo has alt text', p.path);
+  const og = p.html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
+  check(!!og && /^https?:\/\//.test(og), 'Social image has an absolute URL', p.path);
+}
+for (const f of ['favicon.svg', 'apple-touch-icon.png', 'brand/koham-icon-32.png', 'brand/koham-og.png', 'brand/koham-lockup.svg', 'brand/koham-lockup-header.svg']) {
+  check(existsSync(join(DIST, f)), 'Brand file published', f);
 }
 
 // 3. Prohibited features (Sections 9.1, 11.6).
@@ -134,6 +146,18 @@ for (const p of pages) {
 check([...titles.values()].every((n) => n === 1), 'Page titles are unique');
 check(/"@type":"ProfessionalService"/.test(page('/')?.html ?? ''), 'Structured data uses ProfessionalService');
 check(!pages.some((p) => /"@type":"(MedicalBusiness|Physician|MedicalClinic)"/.test(p.html)), 'No clinical schema types');
+
+// 8b. Search visibility: nothing is indexable until launch (src/lib/deploy.mjs).
+const robots = existsSync(join(DIST, 'robots.txt')) ? readFileSync(join(DIST, 'robots.txt'), 'utf8') : '';
+if (INDEXABLE) {
+  check(!/Disallow: \/\s*$/m.test(robots), 'robots.txt allows crawling after launch');
+  for (const p of pages.filter((p) => p.path !== '/404.html' && !p.html.includes('Draft (not published)'))) {
+    check(!/<meta name="robots" content="noindex/.test(p.html), 'Page indexable after launch', p.path);
+  }
+} else {
+  check(/^Disallow: \/\s*$/m.test(robots), 'robots.txt blocks crawlers before launch');
+  for (const p of pages) check(/<meta name="robots" content="noindex/.test(p.html), 'Page is noindex before launch', p.path);
+}
 
 // 9. Blog: every article carries the "does not replace counselling" note (Section 8.8).
 for (const p of pages.filter((p) => /^\/blog\/[^/]+\/$/.test(p.path))) {

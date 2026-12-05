@@ -10,6 +10,7 @@ import Footer from '../components/Footer.astro';
 import Todo from '../components/Todo.astro';
 import { siteData } from '../lib/data';
 import { HELP_HREF } from '../lib/nav';
+import { INDEXABLE } from '../lib/deploy.mjs';
 
 interface Props {
   title: string;
@@ -38,8 +39,11 @@ const loadAnalytics = analyticsToken !== '' && Astro.url.pathname !== HELP_HREF;
     <title>{fullTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonical} />
-    {noindex && <meta name="robots" content="noindex" />}
+    {(noindex || !INDEXABLE) && <meta name="robots" content="noindex, nofollow" />}
+    <!-- PROVISIONAL logo set (avagraha path), pending the counsellor's decision. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/koham-icon-32.png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#344B40" />
 
     <meta property="og:type" content="website" />
@@ -48,7 +52,11 @@ const loadAnalytics = analyticsToken !== '' && Astro.url.pathname !== HELP_HREF;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_GB" />
-    <meta name="twitter:card" content="summary" />
+    <meta property="og:image" content={new URL('/brand/koham-og.png', Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Koham Emotional Wellbeing. कोऽहम्, Who am I?" />
+    <meta name="twitter:card" content="summary_large_image" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
     {loadAnalytics && (

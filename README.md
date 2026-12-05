@@ -1,6 +1,8 @@
 # Koham Emotional Wellbeing: website
 
-Static site built with [Astro](https://astro.build) 7, with [Decap CMS](https://decapcms.org) at `/admin/` for the practice owner. It implements the base build of *Website Requirements v3.1* (see `requirements/`). The review notes are in `requirements/review-v3.1.md`.
+Static site built with [Astro](https://astro.build) 7, with [Decap CMS](https://decapcms.org) at `/admin/` for the practice owner. It implements *Website Requirements v3.2* (see `requirements/`). The review notes are in `requirements/review-v3.1.md`.
+
+**Deployment:** Cloudflare Pages. See [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md). Every build is hidden from search engines until `KOHAM_LAUNCHED=true` is set at launch, and that launched build also runs the release gate.
 
 ## Status: base build, awaiting owner content
 
@@ -12,7 +14,7 @@ npm run build:release   # fails until all owner content is in place
 
 ## Running it
 
-Requires Node 22.23+ (`.nvmrc` pins the current LTS).
+Requires Node 22.23+ (`.nvmrc` pins Node 26 LTS, which Cloudflare also uses).
 
 ```sh
 npm install
@@ -80,3 +82,15 @@ Manual checks from Section 15 still apply: mail apps (9.4), a screen reader, a d
 ## Before launch (owner)
 
 Supply the Section 17 items. In particular: the official email address, credentials, services, fees, the verified helplines, the legal text and a photograph. Then run `npm run build:release` until it passes.
+
+## Logo (provisional)
+
+The site uses a **provisional** logo for testing: the avagraha-path mark with the bilingual wordmark from `requirements/logos/1-bilingual-*`. The final direction is still the counsellor's decision (Section 17, item 15).
+
+`node scripts/brand/build-logo.mjs` regenerates every logo file:
+
+- `public/brand/`: mark, icon, header lockup, full and reversed lockups, and PNGs for the 32px favicon, the 512px icon and the 1200×630 social image
+- `public/favicon.svg` and `public/apple-touch-icon.png`
+- `src/lib/brand.json` and `src/styles/brand.generated.css`, which hold the sizes the header and footer use
+
+The generator reads the outlined wordmark from `requirements/logos/`. To change the logo, edit the script or swap the source and re-run it. Every text colour in the logo passes 4.5:1 on its background. The reversed version uses #C9D6CB and #E3B6A4 on Forest, because Sage and Terracotta fall below that there.
