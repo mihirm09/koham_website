@@ -1,0 +1,780 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Koham Emotional Wellbeing | Website Requirements | Version 3.2</title>
+<style>
+@page {
+  size: A4;
+  margin: 18mm 17mm 22mm 17mm;
+  @bottom-left { content: "Koham Emotional Wellbeing  |  Website Requirements  |  Version 3.2"; font: 8pt Helvetica, Arial, sans-serif; color: #4F6B5C; border-top: 0.6pt solid #9BAF9B; vertical-align: top; padding-top: 3mm; }
+  @bottom-right { content: "Page " counter(page); font: 8pt Helvetica, Arial, sans-serif; color: #4F6B5C; border-top: 0.6pt solid #9BAF9B; vertical-align: top; padding-top: 3mm; }
+}
+* { box-sizing: border-box; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; font: 9.6pt/1.45 Helvetica, Arial, sans-serif; color: #1f2a25; }
+h1, h2, h3 { font-family: "Times New Roman", Times, serif; font-weight: 700; break-after: avoid; }
+h1 { color: #344B40; font-size: 20pt; margin: 18pt 0 7pt; }
+h2 { color: #8A4F3C; font-size: 13.5pt; margin: 13pt 0 4pt; }
+h3 { color: #344B40; font: 700 9.8pt Helvetica, Arial, sans-serif; margin: 9pt 0 3pt; }
+p { margin: 0 0 6pt; }
+ul, ol { margin: 0 0 7pt; padding-left: 16pt; }
+li { margin-bottom: 2.5pt; }
+ul li::marker { font-size: 8pt; }
+.newpage { break-before: page; }
+table { width: 100%; border-collapse: collapse; margin: 4pt 0 9pt; font-size: 8.6pt; break-inside: auto; }
+tr { break-inside: avoid; }
+th { background: #344B40; color: #fff; text-align: left; padding: 4pt 6pt; font-weight: 700; }
+td { padding: 4pt 6pt; border: 0.6pt solid #9BAF9B; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #F4EFE6; }
+.quote { background: #F4EFE6; border-left: 3pt solid #9BAF9B; padding: 8pt 12pt; font: italic 10.5pt/1.45 "Times New Roman", Times, serif; margin: 6pt 0 9pt; }
+.code { border: 0.6pt solid #9BAF9B; padding: 8pt 10pt; font: 8.3pt/1.4 Courier, "Courier New", monospace; white-space: pre-wrap; margin: 4pt 0 8pt; }
+.cover { background: #344B40; color: #fff; padding: 26pt 22pt 24pt; margin-top: 6pt; }
+.cover .eyebrow { color: #9BAF9B; font: 700 9pt Helvetica, Arial, sans-serif; margin-bottom: 14pt; }
+.cover h1 { color: #fff; font-size: 31pt; margin: 0 0 12pt; }
+.cover p { font-size: 11.5pt; margin: 0 0 3pt; }
+.cover .rev { margin-top: 14pt; }
+.lede { margin: 18pt 0 12pt; }
+.small { font-size: 8.6pt; color: #4F6B5C; }
+/* Changed in v3.2: a bar inside the content box. Negative margins get clipped when printed. */
+p.chg, div.chg { border-left: 2.2pt solid #8A4F3C; padding-left: 7pt; }
+li.chg { border-left: 2.2pt solid #8A4F3C; padding-left: 5pt; }
+tr.chg td:first-child { box-shadow: inset 2.2pt 0 0 #8A4F3C; }
+table.chg { border-left: 2.2pt solid #8A4F3C; }
+td.c { white-space: nowrap; }
+.legend { display: inline-block; width: 2.2pt; height: 9pt; background: #8A4F3C; vertical-align: -1pt; margin-right: 4pt; }
+.decided { color: #344B40; font-weight: 700; }
+</style>
+</head>
+<body>
+
+<!-- ============================== COVER ============================== -->
+<div class="cover">
+  <div class="eyebrow">KOHAM EMOTIONAL WELLBEING</div>
+  <h1>Website Requirements Document</h1>
+  <p>Version 3.2, revised draft</p>
+  <p>5 December 2026</p>
+  <p class="rev">Revised from Version 3.1 (2 December 2026)</p>
+</div>
+
+<div class="quote lede">A journey towards your authentic self.</div>
+
+<h3>How this document is organised</h3>
+<table>
+  <thead><tr><th style="width:28%">Part</th><th>What it holds</th></tr></thead>
+  <tbody>
+    <tr><td>Sections 1 to 18</td><td>The requirements, written as a clean document the developer can build from.</td></tr>
+    <tr><td>Appendix A</td><td>Change log. A.1 lists every change in Version 3.2. A.2 keeps the Version 3.1 changes from Version 3.0.</td></tr>
+    <tr><td>Appendix B</td><td>Email-only communication: risks and how this document handles them.</td></tr>
+    <tr><td>Appendix C</td><td>Open decisions that only the practice owner can make, each linked to its item in the Section 17 checklist.</td></tr>
+  </tbody>
+</table>
+<p class="small"><span class="legend"></span>A terracotta bar in the margin marks text that changed in Version 3.2.</p>
+
+<h3>What changed in Version 3.2</h3>
+<p>Version 3.2 applies the review findings accepted on 5 December 2026. Appendix A.1 lists each change with its reason.</p>
+<ol>
+  <li><b>Colour rules completed.</b> Text never sits on Sage, a text-safe Sage Tint is added, links are underlined and focus indicators have a set colour (Sections 4.6 and 11.7).</li>
+  <li><b>Crisis page launch minimum.</b> India's emergency number and Tele-MANAS at launch, a line for visitors elsewhere and a visible "last verified" date (Section 9.7).</li>
+  <li><b>Privacy tightened.</b> Fonts are self-hosted, third-party embeds need owner approval, analytics are cookieless and the help page is not tracked (Section 11.6).</li>
+  <li><b>Content placed on pages.</b> Virtual-session details live on the Fees and Pricing page, confidentiality and email handling live in the Privacy Policy, and a "page not found" page is added (Sections 7, 10 and 12).</li>
+  <li><b>One owner checklist.</b> Section 17 is now the single list of what the owner supplies. Appendix C only points to it.</li>
+  <li><b>Corrections.</b> Wrong cross-references and a miscount are fixed, and leftover references to Version 3.0 are removed from the requirements text.</li>
+</ol>
+
+<!-- ============================== 1 ============================== -->
+<h1 class="newpage">1. Project Overview</h1>
+<p>Koham Emotional Wellbeing is a virtual counselling and emotional wellbeing practice. It helps individuals build self-awareness, understand their emotions, explore their identity and move towards a more authentic and fulfilling way of being.</p>
+<p>The name draws on the Sanskrit question "Ko Aham?", meaning "Who am I?". The question sits at the centre of the practice: understanding oneself through curiosity, self-exploration and acceptance.</p>
+<p>The website must look professional, credible and welcoming. It must explain the counsellor's approach, introduce the services, offer useful wellbeing content and make it easy for new and existing clients to get in touch.</p>
+<p><b>Communication rule.</b> Email is the only channel the website offers for enquiries and appointment requests. Section 9 holds the full rule.</p>
+
+<h2>1.1 Scope of the first release</h2>
+<table>
+  <thead><tr><th style="width:50%">In scope</th><th>Out of scope (unless separately approved in writing)</th></tr></thead>
+  <tbody><tr>
+    <td>The pages listed in Section 7<br>Email-only contact journeys for new and existing clients<br>Blog and resources<br>Content management with owner access<br>SEO foundations<br>Privacy-conscious analytics<br>Security, backups and accessibility<br>Training and handover</td>
+    <td>Online booking, calendars or scheduling tools<br>Payment gateway or client portal<br>Live chat, WhatsApp, SMS or phone contact<br>Newsletter sign-up<br>Multilingual versions<br>Writing of legal pages and clinical content (see Section 13)<br>Logo design, photography and social media management</td>
+  </tr></tbody>
+</table>
+
+<h1>2. Website Objectives</h1>
+<p>The website should:</p>
+<ol>
+  <li>Establish Koham as a credible emotional wellbeing and counselling practice.</li>
+  <li>Communicate the philosophy of self-awareness, self-understanding and authentic living.</li>
+  <li>Explain the counsellor's therapeutic approach, including Western psychological approaches and Integral Yoga Psychology.</li>
+  <li>Present the counselling journey in a simple and relatable way.</li>
+  <li>Introduce the counsellor, professional background and relevant credentials.</li>
+  <li>Explain the services offered and who they suit.</li>
+  <li>Give transparent information about session fees and virtual counselling arrangements.</li>
+  <li>Let new and existing clients contact the practice by email, and by no other route (Section 9).</li>
+  <li>Publish articles and resources on emotional wellbeing and self-awareness.</li>
+  <li>Be findable through search engines (Section 11.5).</li>
+  <li>Be responsive, secure and easy for the owner to maintain.</li>
+  <li>Keep visitors safe by showing crisis guidance clearly on every page (Sections 8.11 and 9.7).</li>
+</ol>
+
+<h1>3. Target Audience</h1>
+<ul>
+  <li>Individuals seeking emotional wellbeing and counselling support.</li>
+  <li>People interested in understanding themselves and their emotional patterns.</li>
+  <li>Individuals looking for greater self-awareness, self-acceptance and personal growth.</li>
+  <li>People experiencing emotional difficulties who wish to explore professional support.</li>
+  <li>Existing clients requesting follow-up appointments.</li>
+  <li>International clients interested in virtual counselling, subject to the counsellor's professional and legal eligibility to serve them.</li>
+</ul>
+<p class="chg">The website addresses adults aged 18 and over. Whether the practice works with anyone under 18 is an owner decision (Section 17, item 5; Appendix C, item 6). Until it is confirmed, no page should invite or imply it. The first release is in English.</p>
+
+<!-- ============================== 4 ============================== -->
+<h1>4. Brand Identity and Positioning</h1>
+<h2>4.1 Brand name</h2>
+<p>Koham Emotional Wellbeing. The name is inspired by "Ko Aham?" or "Who am I?" and stands for a journey of self-inquiry, curiosity, self-awareness and understanding one's authentic self.</p>
+<h2>4.2 Primary tagline</h2>
+<p>A journey towards your authentic self.</p>
+<h2>4.3 Supporting brand statement</h2>
+<p>An individualised, collaborative approach to emotional wellbeing, self-understanding and personal growth.</p>
+<h2>4.4 Brand messaging themes</h2>
+<ul>
+  <li>Understanding yourself more deeply.</li>
+  <li>Exploring and accepting different aspects of who you are.</li>
+  <li>Recognising thoughts, beliefs and recurring emotional patterns.</li>
+  <li>Developing self-awareness and self-compassion.</li>
+  <li>Moving towards a more authentic and fulfilling way of being.</li>
+</ul>
+<h2>4.5 Design direction</h2>
+<p>The visual identity should be calm and reassuring, contemporary and professional, minimalist without feeling clinical, thoughtful and reflective, and subtly inspired by Indian philosophical ideas of self-inquiry.</p>
+<p>The website must not look like a religious, spiritual or alternative-healing centre. It keeps professional counselling credibility while carrying the practice's distinctive philosophy.</p>
+<p><b>Imagery guidance.</b> Prefer natural light, plants, water, open space, soft texture and abstract shapes. Avoid om symbols, deity imagery, chakra diagrams, incense, silhouettes of people meditating at sunset and stock photos of people holding their heads in their hands. The Indian influence should come through the language and a restrained tone, not through iconography.</p>
+
+<h2>4.6 Colour palette and typography</h2>
+<p class="chg">The palette keeps the original five colours and adds three shades. The original sage and terracotta are too pale to carry text or button labels. Final shades are for the designer to refine, provided the contrast ratios hold.</p>
+<table>
+  <thead><tr><th style="width:17%">Colour</th><th style="width:11%">Hex</th><th>Permitted use</th><th style="width:24%">Contrast</th></tr></thead>
+  <tbody>
+    <tr><td>Forest Green</td><td>#344B40</td><td>Primary brand colour. Headings, body text, buttons with white labels.</td><td>9.43:1 on white, 8.24:1 on beige</td></tr>
+    <tr class="chg"><td>Sage Green</td><td>#9BAF9B</td><td>Backgrounds, dividers and illustration only. Never for text or for a button that carries text. <b>A Sage background carries no text.</b></td><td>2.33:1 on white (fails for text). Forest Green on Sage is 4.04:1 (fails).</td></tr>
+    <tr class="chg"><td>Sage Tint (new)</td><td>#E6ECE4</td><td>Background for panels that hold text.</td><td>Forest Green 7.85:1, Deep Terracotta 5.36:1</td></tr>
+    <tr><td>Warm Beige</td><td>#F4EFE6</td><td>Page background.</td><td>Pair with Forest Green or Deep shades only</td></tr>
+    <tr><td>Terracotta</td><td>#C78F79</td><td>Decorative accents only. Never for text, links or button fills.</td><td>2.75:1 on white (fails)</td></tr>
+    <tr><td>White</td><td>#FFFFFF</td><td>Content background and labels on dark fills.</td><td></td></tr>
+    <tr><td>Deep Terracotta</td><td>#8A4F3C</td><td>Accent text, links, call-to-action button fill with white label.</td><td>6.43:1 on white, 5.62:1 on beige</td></tr>
+    <tr><td>Deep Sage</td><td>#4F6B5C</td><td>Secondary text and icons.</td><td>5.85:1 on white, 5.11:1 on beige</td></tr>
+  </tbody>
+</table>
+<p class="chg"><b>Links.</b> Links inside body text are underlined. Colour alone never marks a link, because Deep Terracotta and Forest Green are only 1.47:1 apart.</p>
+<p>Typography: Lora for headings, Lato or DM Sans for body text. Body text is at least 16 px on screen. Use generous spacing, clear hierarchy and simple navigation.</p>
+
+<!-- ============================== 5 ============================== -->
+<h1>5. Therapeutic Philosophy and Approach</h1>
+<p>This section is central to the website and must reflect the supplied DPP Services Profile accurately. <b>Wording rule:</b> describe benefits with "may", "can" and "some people find". Never promise an outcome. The counsellor confirms every statement in this section before it is published.</p>
+<h2>5.1 Therapeutic approach</h2>
+<p>The counsellor follows an eclectic, person-centred approach that draws on:</p>
+<ul>
+  <li>Western psychological methods, including Cognitive Behavioural Therapy (CBT) and Humanistic approaches.</li>
+  <li>Indian and consciousness-based practices, specifically Integral Yoga Psychology (IYP).</li>
+</ul>
+<p>The choice of approach is guided by each person's needs, experiences and context. Rather than following a single method, the counsellor brings together approaches that can best support the person's process of understanding and growth. The broader aim is to help people move towards a more authentic and fulfilling way of being.</p>
+<h2>5.2 Western psychological approaches</h2>
+<p>Explain these in accessible language.</p>
+<h3>Cognitive Behavioural Therapy (CBT)</h3>
+<p>CBT helps people examine and reorganise unhelpful thought patterns, beliefs and responses. Some people find it helps with:</p>
+<ul>
+  <li>Emotional regulation.</li>
+  <li>Strengthening coping abilities.</li>
+  <li>Understanding the link between thoughts, feelings and responses.</li>
+  <li>Easing distress.</li>
+  <li>Building a steadier foundation for everyday life.</li>
+</ul>
+<h3>Humanistic approaches</h3>
+<p>Humanistic approaches value the individual's experience, perspective, personal growth and capacity for self-understanding. Explain this in simple language. Do not add techniques or claims the counsellor has not confirmed.</p>
+<h2>5.3 Indian and consciousness-based approach</h2>
+<h3>Integral Yoga Psychology (IYP)</h3>
+<p>IYP turns attention towards the deeper centre of one's being. As described in the DPP Services Profile, it supports:</p>
+<ul>
+  <li>Inner alignment.</li>
+  <li>A broader understanding of identity.</li>
+  <li>A shift in one's relationship with the self.</li>
+  <li>Growth that extends beyond symptom management.</li>
+  <li>Movement towards authentic living.</li>
+</ul>
+<p>The website explains IYP in two or three plain sentences for people who have never met Indian philosophical or consciousness-based ideas. It is not presented as religious instruction and it promises no specific outcome. If the counsellor confirms it is true, add one line saying that no religious belief or practice is needed to work with Koham.</p>
+<h2>5.4 Integration of approaches</h2>
+<p>The website explains that these approaches offer complementary pathways. Together they attend to:</p>
+<ul>
+  <li>The mind: thoughts, beliefs, emotional responses and behavioural patterns.</li>
+  <li>The deeper sense of self: identity and inner alignment.</li>
+</ul>
+<p>The counsellor draws on them according to each person's needs and context. The website must not suggest that every client receives every approach.</p>
+
+<!-- ============================== 6 ============================== -->
+<h1>6. The Counselling Journey</h1>
+<p>This section helps prospective clients understand what working with Koham may involve.</p>
+<h2>6.1 Counselling as a collaborative journey</h2>
+<p>Counselling is a collaborative process. The counsellor and client work together to build self-awareness and self-knowledge in a supportive space. Over time, a person can begin to recognise:</p>
+<ul>
+  <li>Thoughts and beliefs that shape their experience.</li>
+  <li>Recurring patterns that add to distress.</li>
+  <li>Responses that leave them feeling stuck.</li>
+  <li>Aspects of themselves they value.</li>
+  <li>Aspects they struggle to accept.</li>
+  <li>Parts of themselves that are still evolving.</li>
+</ul>
+<h2>6.2 The direction of growth</h2>
+<p>Greater understanding and integration can support self-awareness, self-acceptance, self-compassion, emotional understanding, empowerment and confident self-leadership. Present these as possible directions of growth, never as guaranteed outcomes.</p>
+<h2>6.3 Intended outcome</h2>
+<p>Use this as a key message:</p>
+<div class="quote">"To help you understand yourself more deeply, relate to yourself with greater acceptance and move towards a life that feels genuinely your own."</div>
+
+<!-- ============================== 7 ============================== -->
+<h1>7. Website Sitemap and Navigation</h1>
+<p class="chg">The site has 13 pages, plus a "page not found" page. Navigation is grouped so the header stays short.</p>
+<table>
+  <thead><tr><th style="width:5%">#</th><th style="width:30%">Page</th><th>Where it appears</th><th style="width:25%">Launch status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>Home</td><td>Logo link</td><td>Launch</td></tr>
+    <tr><td>2</td><td>About Koham</td><td>Header group "About"</td><td>Launch</td></tr>
+    <tr><td>3</td><td>Meet the Counsellor</td><td>Header group "About"</td><td>Launch</td></tr>
+    <tr><td>4</td><td>Therapeutic Approach</td><td>Header group "About"</td><td>Launch</td></tr>
+    <tr><td>5</td><td>Services</td><td>Header group "Services"</td><td>Launch</td></tr>
+    <tr class="chg"><td>6</td><td>Fees and Pricing</td><td>Header group "Services". Also holds "How sessions work" (Section 10).</td><td>Launch</td></tr>
+    <tr><td>7</td><td>Frequently Asked Questions</td><td>Header group "Services"</td><td>Launch</td></tr>
+    <tr><td>8</td><td>Blog and Resources</td><td>Header</td><td>Launch</td></tr>
+    <tr><td>9</td><td>Begin a Conversation</td><td>Header button, visible on every page</td><td>Launch</td></tr>
+    <tr class="chg"><td>10</td><td>If You Need Help Now</td><td>Footer on every page, linked from the safety notice</td><td>Launch</td></tr>
+    <tr class="chg"><td>11</td><td>Privacy Policy</td><td>Footer. Also holds confidentiality and email handling (Section 12).</td><td>Launch</td></tr>
+    <tr><td>12</td><td>Terms of Use and Disclaimer</td><td>Footer</td><td>Launch</td></tr>
+    <tr><td>13</td><td>Client Feedback</td><td>Footer</td><td>Only when genuine, consented feedback exists (see 8.9)</td></tr>
+  </tbody>
+</table>
+<p>A prominent Begin a Conversation button is visible in the header of every page.</p>
+<p class="chg">A "page not found" page carries the standard header and footer, including the crisis line, and links to Home and Begin a Conversation.</p>
+
+<!-- ============================== 8 ============================== -->
+<h1>8. Detailed Page Requirements</h1>
+<h2>8.1 Homepage</h2>
+<p>The homepage communicates the purpose and philosophy of Koham immediately. Suggested structure:</p>
+<table>
+  <thead><tr><th style="width:24%">Section</th><th>Content</th></tr></thead>
+  <tbody>
+    <tr><td>1. Hero</td><td>Headline: "A journey towards your authentic self." Supporting text: "An individualised, collaborative approach to emotional wellbeing, self-understanding and personal growth." Primary action: Begin a Conversation, leading to the email contact page.</td></tr>
+    <tr><td>2. Introduction</td><td>"Who am I?" followed by: "The journey begins with curiosity, self-exploration and the willingness to understand every part of who we are."</td></tr>
+    <tr><td>3. The Approach</td><td>Brief mention of Western psychological approaches, Integral Yoga Psychology and the eclectic, person-centred approach. Link to the Therapeutic Approach page.</td></tr>
+    <tr><td>4. The Counselling Journey</td><td>Self-awareness, understanding emotional patterns, acceptance and personal growth.</td></tr>
+    <tr><td>5. About the Counsellor</td><td>Short introduction with a link to the full profile.</td></tr>
+    <tr><td>6. Services</td><td>Confirmed services only.</td></tr>
+    <tr><td>7. Resources</td><td>Recent articles and wellbeing resources.</td></tr>
+    <tr><td>8. Contact</td><td>Invitation for new and existing clients to begin or continue the conversation by email.</td></tr>
+  </tbody>
+</table>
+<h2>8.2 About Koham</h2>
+<ul>
+  <li>The meaning behind the name Koham.</li>
+  <li>The question "Who am I?".</li>
+  <li>Why self-exploration and self-awareness matter.</li>
+  <li>The philosophy of understanding and accepting different aspects of oneself.</li>
+  <li>The intention of supporting a more authentic and fulfilling life.</li>
+</ul>
+<h2>8.3 Meet the Counsellor</h2>
+<ul>
+  <li>Professional biography.</li>
+  <li>Relevant qualifications.</li>
+  <li>Professional registrations and memberships, where applicable.</li>
+  <li>Professional experience.</li>
+  <li>Areas of practice.</li>
+  <li>Therapeutic approach.</li>
+  <li>Languages offered, if confirmed.</li>
+  <li>Professional photograph.</li>
+</ul>
+<p>The practice owner provides and approves all credentials and professional descriptions before publication.</p>
+<h2>8.4 Therapeutic Approach</h2>
+<p>This page expands Section 5. Use a visual layout that shows two broad approaches: Western Psychological Approaches (CBT, Humanistic approaches) and the Indian and Consciousness-Based Approach (Integral Yoga Psychology). Show them coming together through an eclectic, person-centred approach guided by individual needs, experiences and context. Do not present it as a rigid three-step programme.</p>
+<h2>8.5 Services</h2>
+<p>The counsellor confirms the final service list. Categories for consideration:</p>
+<ul>
+  <li>Individual counselling.</li>
+  <li>Self-awareness and personal exploration.</li>
+  <li>Emotional wellbeing support.</li>
+  <li>Relationship-related counselling or support, if offered and within professional scope.</li>
+  <li>Group sessions or workshops, if offered.</li>
+</ul>
+<p>For each confirmed service, give: description, intended audience, what sessions involve, session duration, virtual delivery details and how to enquire. Fees live only on the Fees and Pricing page. Each service links to it, so fees are edited in one place. Do not advertise unconfirmed specialisations or services.</p>
+<h2>8.6 Fees and Pricing</h2>
+<p>Give transparent pricing. For each session type show: service name, duration, fee and what it covers, currency, payment arrangements, and the cancellation and rescheduling policy. Show a "Fees last updated" date. Publish international pricing and payment arrangements only after confirmation. Never show placeholder pricing as final.</p>
+<p class="chg">This page also carries a "How sessions work" section with the information in Section 10.</p>
+<h2>8.7 Begin a Conversation</h2>
+<p>This is a critical page. It follows the email-only model in Section 9.</p>
+<h2>8.8 Blog and Resources</h2>
+<p>Support articles on self-awareness, understanding emotions, thoughts and beliefs and behavioural patterns, self-acceptance, self-compassion, personal growth, emotional wellbeing, Integral Yoga Psychology and self-understanding, and relationships and emotional responses.</p>
+<ul>
+  <li>Write for a general audience in plain English. Explain any term on first use.</li>
+  <li>Each article carries a short note that it does not replace individual counselling.</li>
+  <li>The counsellor reviews every article before it is published.</li>
+  <li>Comments are switched off. This removes a spam and moderation burden and keeps the space safe.</li>
+</ul>
+<h2>8.9 Client Feedback</h2>
+<p>Publish client feedback only when it is genuine and backed by explicit, informed consent. The owner confirms that the practice's professional body allows testimonials before any are published. If no approved feedback exists at launch, the page is not published and its footer link is left out.</p>
+<ul>
+  <li>No identifiable client information without permission.</li>
+  <li>No fabricated reviews.</li>
+  <li>No guaranteed outcome claims.</li>
+  <li>No pressure on clients to provide testimonials.</li>
+  <li>Clear wording that individual experiences vary.</li>
+</ul>
+<h2>8.10 Frequently Asked Questions</h2>
+<p>Suggested topics. The counsellor approves every answer.</p>
+<ul>
+  <li>What is counselling at Koham?</li>
+  <li>What does "Who am I?" mean in the context of Koham?</li>
+  <li>What is an eclectic, person-centred approach?</li>
+  <li>What is Integral Yoga Psychology?</li>
+  <li>How do CBT and Integral Yoga Psychology complement each other?</li>
+  <li>Are sessions conducted online?</li>
+  <li>How long is each session?</li>
+  <li>What are the fees?</li>
+  <li>How can I request an appointment?</li>
+  <li>How does a new client get started?</li>
+  <li>Can international clients request sessions?</li>
+  <li>What happens after I send an email?</li>
+  <li>What if I do not hear back?</li>
+  <li>What is the cancellation policy?</li>
+  <li>Is email suitable for sharing sensitive information?</li>
+  <li>What should I do if I am in crisis?</li>
+  <li class="chg">Do you work with young people? (The answer depends on Section 17, item 5.)</li>
+</ul>
+<h2>8.11 Site-wide elements</h2>
+<ul>
+  <li><b>Header:</b> navigation from Section 7 and the Begin a Conversation button.</li>
+  <li><b>Footer:</b> the official email address as plain text, a one-line crisis notice ("This is not an emergency service. If you are in immediate danger, get help now.") linking to the If You Need Help Now page, and the legal links.</li>
+</ul>
+
+<!-- ============================== 9 ============================== -->
+<h1>9. Appointment and Communication Requirements</h1>
+<h2>9.1 Core principle</h2>
+<p>Email is the only communication channel for enquiries and appointment requests that start on the website. The website must not include:</p>
+<ul>
+  <li>Online appointment booking, booking calendars or live availability.</li>
+  <li>Appointment request forms.</li>
+  <li>WhatsApp buttons.</li>
+  <li>Telephone booking or SMS contact.</li>
+  <li>Live chat.</li>
+  <li>Social media direct-message booking.</li>
+  <li>Third-party appointment scheduling tools.</li>
+</ul>
+<p>The counsellor personally reads incoming emails, checks availability and replies. An appointment is confirmed only when the counsellor replies by email. The website must never suggest that clicking an email button books an appointment.</p>
+<p>Helplines listed on the If You Need Help Now page (9.7) are safety information from independent services. They are not channels for reaching the practice, so they do not break this rule. Whether social media profile links may appear as display-only links is an owner decision (Appendix C, item 4).</p>
+
+<h2>9.2 Two separate client journeys</h2>
+<p>The contact page clearly separates existing clients requesting another appointment from new clients making a first enquiry.</p>
+<h3>A. Existing clients</h3>
+<p><b>Heading:</b> Already working with Koham?</p>
+<p><b>Text:</b> "To request your next session, send an email with your preferred date, time and time zone. You will receive a reply confirming availability and session details."</p>
+<p><b>Button:</b> Email to Request an Appointment. It opens the visitor's default email app with this message:</p>
+<div class="code">To: [official Koham email address]
+Subject: Appointment Request
+
+Hello,
+
+I would like to request an appointment.
+
+Name:
+Preferred date:
+Preferred time:
+Time zone:
+
+Please let me know your availability and confirm the next steps.
+
+Thank you.</div>
+<h3>B. New clients</h3>
+<p><b>Heading:</b> Taking the first step?</p>
+<p><b>Text:</b> "If you are reaching out to Koham for the first time, we invite you to send a short email introducing yourself and sharing what has brought you here. You do not need to explain everything. A few sentences about what you are experiencing, what you would like support with or what you hope to explore are enough. You will hear back with information about the next steps."</p>
+<p><b>Button:</b> Email Your First Enquiry. It opens the visitor's default email app with this message:</p>
+<div class="code">To: [official Koham email address]
+Subject: New Client Enquiry
+
+Hello,
+
+I am reaching out to enquire about counselling sessions with Koham.
+
+Name:
+
+A little about me and what brings me here:
+[Delete this line and write a few sentences about what you are experiencing, what you would
+like support with or what you hope to explore. Share only what you feel comfortable sending
+by email.]
+
+Preferred days or times:
+Time zone:
+Country:
+
+I look forward to hearing from you.
+
+Thank you.</div>
+<p>Whether the site speaks as "I" or "we" depends on whether Koham is a solo practice (Appendix C, item 2). The text above stays neutral until that is settled.</p>
+
+<h2>9.3 Contact page layout</h2>
+<p>Two visually distinct sections, Existing Clients and New Clients. Each has a short explanation, its email button and its template shown as plain text. Both use the same official email address. Each section also has:</p>
+<ul>
+  <li>The email address as ordinary, selectable text.</li>
+  <li>A "Copy email address" button.</li>
+  <li>A "Copy message text" button. This helps visitors whose device has no mail app set up, such as many people who use webmail on a computer. Both buttons run in the visitor's browser and send nothing anywhere.</li>
+</ul>
+<p>Below both sections, a short "What happens next" note:</p>
+<ol>
+  <li>You send an email.</li>
+  <li>The counsellor reads it and replies personally.</li>
+  <li>An appointment exists only once that reply confirms it.</li>
+</ol>
+<p class="chg">The page also links to the Privacy Policy sections on how email is handled and on confidentiality and its limits (Section 12).</p>
+
+<h2>9.4 Technical implementation</h2>
+<ul>
+  <li>Configure the official practice email address.</li>
+  <li>Build standard mailto links with the correct subject and body, URL-encoded so line breaks and punctuation survive.</li>
+  <li>Test on mobile and desktop and in Apple Mail, Gmail (web and app), Outlook (desktop and web) and the default Android mail app.</li>
+  <li>Show the email address as real text, never as an image, so screen readers and copy and paste work.</li>
+  <li>Use a light anti-scraping measure only if it still shows the address to people using assistive technology or with scripts turned off.</li>
+  <li>Store no email content on the website or its servers.</li>
+  <li>Use clear action labels.</li>
+</ul>
+
+<h2>9.5 Inbox set-up and response expectations (owner)</h2>
+<p>The inbox is the practice's only front door, so it needs the same care as the website.</p>
+<ul>
+  <li>Use an address on the practice's own domain, not a personal free-mail address.</li>
+  <li>Switch on two-step sign-in and keep the list of people with access short.</li>
+  <li>Set an auto-reply that confirms receipt, repeats the crisis notice in 9.6 and states the agreed response time.</li>
+  <li>Check the spam folder on a fixed routine. First emails from new people are often filtered.</li>
+  <li>Set a holiday or leave auto-reply and name who covers the inbox, if anyone does.</li>
+</ul>
+<p>The owner decides and communicates the expected response time, the days the inbox is monitored and any periods when it is not. The website tells visitors what to do if they hear nothing: check their spam folder, then send the message again. Do not publish a response-time promise until it has been agreed.</p>
+
+<h2>9.6 Privacy and safety notice</h2>
+<p>Show this notice next to the email actions:</p>
+<div class="quote">"Please avoid including highly sensitive personal, medical or crisis information in your initial email. Email may not be a fully secure channel. This inbox is not monitored as an emergency service. If you or someone else is in immediate danger, contact local emergency services or an appropriate crisis support service in your location."</div>
+
+<h2>9.7 If You Need Help Now page</h2>
+<p>A short page, linked from the footer on every page and from the notice above. It lists emergency numbers and verified crisis services for India and for each country the practice serves. State clearly that these are independent services and not part of Koham.</p>
+<div class="chg">
+<p><b>Launch minimum.</b> At launch the page lists, at minimum, India's emergency number (112) and Tele-MANAS (14416), both verified by the owner before publication, and this line for visitors outside India: "If you are outside India, call your local emergency number." Numbers for other countries are added as each country is confirmed (Section 17, item 6).</p>
+<p>The page shows "Numbers last verified: [date]". The owner reviews every number at least twice a year and updates that date each time.</p>
+</div>
+
+<!-- ============================== 10 ============================== -->
+<h1>10. Virtual Sessions and Payments</h1>
+<p>The website explains:</p>
+<ul>
+  <li>That sessions are conducted virtually, and on which approved video platform.</li>
+  <li>How clients receive joining instructions. The link is shared in the agreed email thread after an appointment is confirmed.</li>
+  <li>Session duration.</li>
+  <li>Fees, currencies, payment methods and payment timing. Clients are never asked to send card or bank details by email.</li>
+  <li>The cancellation and rescheduling policy.</li>
+  <li>How time zones are handled. Always write a time with its zone, for example "5:00 pm IST".</li>
+  <li>What clients need: a private space, a stable connection and what to do if the connection drops.</li>
+</ul>
+<p class="chg">This information appears on the Fees and Pricing page under a "How sessions work" heading. The FAQ links to it.</p>
+<p>The owner sets the video platform to use a waiting room or passcode and to keep recording off by default. No automated booking or payment integration is required for the first release unless separately approved.</p>
+
+<!-- ============================== 11 ============================== -->
+<h1>11. Functional and Technical Requirements</h1>
+<h2>11.1 Website platform</h2>
+<p>Use a content management system the owner can update without a developer. WordPress, Webflow or another suitable system may be used. In Week 1 the developer gives a short written recommendation that weighs ease of use, security, hosting cost, maintenance, SEO, blog management and long-term scalability. The system supports a draft and preview stage, so nothing goes live before the owner approves it.</p>
+<h2>11.2 Responsive design</h2>
+<p>The site works on phones, tablets, laptops and desktop screens. The mobile experience gets particular attention because many visitors arrive from social media links. Supported browsers: the latest two versions of Chrome, Safari, Firefox and Edge, plus Safari on iOS and Chrome on Android.</p>
+<h2>11.3 Security</h2>
+<ul>
+  <li>HTTPS with a valid certificate and secure hosting.</li>
+  <li>Routine software updates and as few plugins or add-ons as possible.</li>
+  <li>Regular backups stored away from the web server. The developer restores one backup as a test before launch.</li>
+  <li>Strong administrator sign-in with two-step verification, limited login attempts and restricted admin access.</li>
+  <li>No public user registration. Blog comments switched off.</li>
+</ul>
+<h2>11.4 Performance</h2>
+<p>On a mid-range phone over a typical 4G connection, the homepage and blog pages meet the "good" thresholds for Core Web Vitals: Largest Contentful Paint of 2.5 seconds or less, Interaction to Next Paint of 200 milliseconds or less and Cumulative Layout Shift of 0.1 or less. Images are compressed and sized for the screen.</p>
+<h2>11.5 Search engine optimisation</h2>
+<ul>
+  <li>Search-friendly page titles and meta descriptions that promise no outcomes.</li>
+  <li>Clean URLs and a sensible heading structure.</li>
+  <li>Image alt text.</li>
+  <li>XML sitemap and indexing configuration.</li>
+  <li>Social sharing metadata.</li>
+  <li>Basic structured data describing the practice.</li>
+</ul>
+<p>SEO focuses on services and places the counsellor is genuinely authorised and able to serve.</p>
+
+<h2>11.6 Analytics, cookies and third parties</h2>
+<div class="chg">
+<p>Use cookieless, privacy-conscious analytics that set no cookies and store no personal data, so no consent banner is needed. Analytics help the owner understand visitors, popular pages, traffic sources and blog engagement. Visits to the If You Need Help Now page are not tracked. Describe the analytics, and the absence of cookies, in the Privacy Policy.</p>
+<p>The first release uses Cloudflare Web Analytics, which matches the Cloudflare Pages hosting (Appendix C, item 14). It does not record clicks on email actions. Until a tool that does is approved, the owner compares visits to Begin a Conversation with the emails received. Even where clicks are measured, they show interest only, not emails sent.</p>
+<p>Web fonts are hosted on the site's own server. No third-party embeds (video players, maps, social widgets) are loaded without the owner approving them as a privacy matter.</p>
+</div>
+<p><b>Not permitted:</b> advertising pixels, remarketing or retargeting tags, session recording and heat-mapping tools. People visit this site when they are struggling, and their visit should not follow them around the web.</p>
+
+<h2>11.7 Accessibility</h2>
+<p>The site meets WCAG 2.2 Level AA. This includes readable text sizes, the colour rules in Section 4.6, keyboard navigation, visible focus indicators, clear button labels, descriptive links and meaningful alt text. The developer checks key pages with a screen reader and an automated tool, and fixes what they find.</p>
+<p class="chg">Keyboard focus indicators use Forest Green or Deep Terracotta and reach at least 3:1 against the background they sit on. Sage and Terracotta are not used for focus indicators.</p>
+
+<!-- ============================== 12 ============================== -->
+<h1>12. Privacy, Professional and Legal Considerations</h1>
+<p>This is a particularly important area because the practice handles sensitive personal information. The website must include:</p>
+<ol>
+  <li>A Privacy Policy that matches what the site actually does with analytics, cookies, hosting location and email.</li>
+  <li>Terms of Use.</li>
+  <li>A professional disclaimer.</li>
+  <li>Information about confidentiality and its limits.</li>
+  <li>Appropriate emergency guidance (Sections 8.11 and 9.7).</li>
+  <li>Information about how email correspondence is handled.</li>
+</ol>
+<p class="chg">Items 4 and 6 are sections of the Privacy Policy. The Begin a Conversation page links to both.</p>
+<p>The practice owner verifies:</p>
+<ul>
+  <li>The professional title that may legally be used.</li>
+  <li>Relevant qualifications and registrations.</li>
+  <li>Professional permissions in the countries where clients may be located.</li>
+  <li>Applicable privacy and data protection obligations. For an India-based practice this includes the Digital Personal Data Protection Act, 2023 and its Rules. Where clients are in the EU, the UK or elsewhere, their local rules may also apply.</li>
+  <li>Requirements for cross-border virtual counselling.</li>
+  <li>Retention and deletion procedures for client correspondence. Emails from clients are records and need a stated retention period.</li>
+</ul>
+<p>Terms such as psychologist, clinical psychologist or psychotherapist appear only when the qualifications and registrations support them. The website makes no unsupported claims about diagnosis, treatment, cure or guaranteed healing. General website content is kept clearly separate from individual counselling and professional assessment.</p>
+
+<!-- ============================== 13 ============================== -->
+<h1>13. Content and Website Administration</h1>
+<h2>13.1 Who does what</h2>
+<p class="chg">This table sets who supplies, drafts and approves each kind of content. The practice owner approves everything before publication.</p>
+<table>
+  <thead><tr><th style="width:30%">Content</th><th>Source of facts</th><th>Drafted by</th><th style="width:17%">Approved by</th></tr></thead>
+  <tbody>
+    <tr><td>Counsellor biography, credentials, registrations</td><td>Practice owner</td><td>Practice owner</td><td>Practice owner</td></tr>
+    <tr><td>Approach, journey, services and FAQ copy</td><td>DPP Services Profile and owner</td><td>To be agreed (Section 17, item 20)</td><td>Practice owner</td></tr>
+    <tr><td>Privacy Policy, Terms, disclaimer, confidentiality wording</td><td>Owner, with legal review as the owner decides</td><td>Owner or a legal adviser</td><td>Practice owner</td></tr>
+    <tr><td>Fees, policies and session details</td><td>Practice owner</td><td>Practice owner</td><td>Practice owner</td></tr>
+    <tr><td>Blog articles</td><td>Practice owner</td><td>Owner or a writer</td><td>Practice owner</td></tr>
+    <tr><td>Page titles, meta descriptions, alt text</td><td>Approved page content</td><td>Developer</td><td>Practice owner</td></tr>
+  </tbody>
+</table>
+<h2>13.2 Administration and ownership</h2>
+<p class="chg">The practice owner can manage the homepage, About page, counsellor profile, therapeutic approach, service descriptions, fees, FAQs, blog articles and client feedback. The developer provides basic training and handover documentation. A post-launch fix period for defects is agreed in writing (Section 17, item 21).</p>
+<p>The practice owner keeps ownership and control of the domain name, hosting account, website administrator account, official practice email address, and all website content and brand assets.</p>
+
+<!-- ============================== 14 ============================== -->
+<h1>14. Developer Deliverables</h1>
+<ol>
+  <li>Website design and implementation.</li>
+  <li>All agreed pages.</li>
+  <li>Mobile-responsive layouts.</li>
+  <li>The email-only contact journey for new and existing clients.</li>
+  <li>Pre-filled email templates with copy buttons.</li>
+  <li>Content management access, with roles and a draft and preview stage.</li>
+  <li>SEO foundations.</li>
+  <li>Privacy, terms, disclaimer and help pages using approved content.</li>
+  <li>Basic analytics setup, where agreed.</li>
+  <li>A test record covering browsers, devices and email apps.</li>
+  <li>Security and backup configuration, including the restore test.</li>
+  <li>An accessibility check report.</li>
+  <li>Administrator handover and basic training.</li>
+  <li>A written platform recommendation (Week 1).</li>
+</ol>
+
+<!-- ============================== 15 ============================== -->
+<h1>15. Acceptance Criteria</h1>
+<p>The website is accepted when every row below passes and the practice owner signs off in writing.</p>
+<table>
+  <thead><tr><th style="width:14%">Area</th><th>Criterion</th><th style="width:28%">How it is checked</th></tr></thead>
+  <tbody>
+    <tr><td>Brand</td><td>Tagline, philosophy and the "Who am I?" idea appear on the homepage above the fold or in the first section.</td><td>Owner review of the homepage on phone and desktop.</td></tr>
+    <tr><td>Approach</td><td>CBT, Humanistic approaches and IYP are described as in Section 5, with owner-approved wording.</td><td>Owner signs off the text.</td></tr>
+    <tr><td>Credentials</td><td>Biography, title and registrations are accurate and approved.</td><td>Owner signs off the text.</td></tr>
+    <tr><td>Fees</td><td>Every service shows a confirmed fee on one Fees page. No placeholder amounts.</td><td>Owner review.</td></tr>
+    <tr><td>New-client email</td><td>The button opens an email to the official address with subject "New Client Enquiry" and the template body intact.</td><td>Tested in each mail app listed in 9.4.</td></tr>
+    <tr><td>Existing-client email</td><td>The button opens an email with subject "Appointment Request" and the template body intact.</td><td>Tested in each mail app listed in 9.4.</td></tr>
+    <tr><td>Single address</td><td>Both journeys, the footer and the visible text use the same address.</td><td>Check every instance on the site.</td></tr>
+    <tr><td>Fallbacks</td><td>Visible address and both copy buttons work with no mail app set up.</td><td>Test on a computer with no mail app configured.</td></tr>
+    <tr><td>Prohibited features</td><td>No calendar, booking form, WhatsApp, chat, phone booking or third-party scheduler is present.</td><td>Page and source review.</td></tr>
+    <tr><td>Confirmation message</td><td>Contact page states that an appointment is confirmed only by the counsellor's email reply.</td><td>Read the page.</td></tr>
+    <tr><td>Safety</td><td>The 9.6 notice is beside every email action. The footer crisis line is on every page. The help page lists owner-verified numbers.</td><td>Page review. Owner verifies numbers.</td></tr>
+    <tr><td>Legal pages</td><td>Privacy Policy, Terms, disclaimer and confidentiality wording are live and owner-approved.</td><td>Owner signs off.</td></tr>
+    <tr><td>Responsive</td><td>Layouts work on phone, tablet, laptop and desktop in the browsers listed in 11.2.</td><td>Device and browser test record.</td></tr>
+    <tr><td>Performance</td><td>Meets the Core Web Vitals thresholds in 11.4.</td><td>Lighthouse or equivalent report.</td></tr>
+    <tr><td>Accessibility</td><td>Meets WCAG 2.2 AA, including the contrast rules in 4.6.</td><td>Automated tool, keyboard test and screen reader check.</td></tr>
+    <tr><td>Privacy</td><td>No advertising pixels, remarketing tags or session recording. Cookie behaviour matches the Privacy Policy.</td><td>Network and tag inspection.</td></tr>
+    <tr><td>Security</td><td>HTTPS works. Two-step sign-in is on. One backup was restored successfully.</td><td>Developer demonstrates.</td></tr>
+    <tr><td>Administration</td><td>The owner publishes a test edit without developer help.</td><td>Handover session.</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================== 16 ============================== -->
+<h1>16. Indicative Implementation Timeline</h1>
+<p class="chg">The timeline runs over six weeks with content delivery built in. It is a proposal for the developer and owner to agree.</p>
+<table>
+  <thead><tr><th style="width:18%">Phase</th><th>Activities</th><th style="width:18%">Indicative duration</th></tr></thead>
+  <tbody>
+    <tr><td>Discovery</td><td>Confirm the Section 17 items, choose the platform, set up the practice email address and agree who drafts copy.</td><td>Week 1</td></tr>
+    <tr><td>Design and content</td><td>Sitemap, visual identity and page layouts. Owner delivers approved content by the end of this week.</td><td>Week 2</td></tr>
+    <tr><td>Development</td><td>Build, content entry, email templates, SEO, accessibility and security setup.</td><td>Weeks 3 to 5</td></tr>
+    <tr><td>Review and launch</td><td>Testing against Section 15, corrections, owner sign-off, launch and handover.</td><td>Week 6</td></tr>
+  </tbody>
+</table>
+<p>The timeline depends on timely, approved content and feedback. Each week of delay in content moves launch by a week.</p>
+
+<!-- ============================== 17 ============================== -->
+<h1>17. Information Required from the Practice Owner</h1>
+<p class="chg">This is the single checklist of what the owner supplies or decides. Confirm these before the developer completes the website. Appendix C lists the items that need discussion, using the same numbers.</p>
+<ol>
+  <li class="chg">Official email address for all website enquiries, set up on the practice domain, and which email provider and level of security will be used.</li>
+  <li>Final professional title.</li>
+  <li>Qualifications, registrations and memberships.</li>
+  <li>Approved professional biography.</li>
+  <li class="chg">Final list of counselling services, and whether any work with under-18s is offered. If it is, the consent process that applies.</li>
+  <li class="chg">Client groups and geographical jurisdictions served, and what the counsellor's registration allows in each.</li>
+  <li>Session duration.</li>
+  <li>Fees and currencies.</li>
+  <li>Accepted payment methods and timing.</li>
+  <li>Virtual session platform and its privacy settings.</li>
+  <li>Cancellation and rescheduling policy.</li>
+  <li>Expected email response time.</li>
+  <li>Days and hours when email is monitored, and cover during absence.</li>
+  <li>Approved privacy policy and confidentiality wording.</li>
+  <li class="chg">Professional photograph, logo or wordmark and other brand assets, including whether a logo exists or needs designing.</li>
+  <li>Approved client testimonials, if available, and confirmation of professional body rules on them.</li>
+  <li>Any workshops or group programmes to be offered.</li>
+  <li class="chg">Verified crisis helplines for every country served, and who checks them and when.</li>
+  <li>Whether social media profile links may appear on the site (display-only).</li>
+  <li class="chg">Who drafts page copy and legal text, and whether a legal adviser reviews them.</li>
+  <li class="chg">Length and terms of the post-launch fix period, and whether it costs extra.</li>
+  <li class="chg">What "DPP" in "DPP Services Profile" stands for, and a reference copy of the profile.</li>
+  <li class="chg">Whether Koham is a solo practice or a team, which sets whether the site says "I" or "we".</li>
+  <li class="chg">Which languages the counsellor offers, and whether the site stays English-only at launch.</li>
+  <li class="chg">Whether the adjusted palette in Section 4.6 is acceptable, or the designer proposes other accessible shades.</li>
+  <li class="chg">Where the site is hosted, given client data and cross-border clients. <span class="decided">Decided: Cloudflare Pages.</span></li>
+</ol>
+
+<!-- ============================== 18 ============================== -->
+<h1>18. Source Alignment and Content Governance</h1>
+<p>This document incorporates the supplied DPP Services Profile. These elements come directly from it:</p>
+<ul>
+  <li>"A journey towards your authentic self."</li>
+  <li>An individualised, collaborative approach.</li>
+  <li>The question "Who am I?".</li>
+  <li>An eclectic, person-centred therapeutic approach.</li>
+  <li>Western psychological methods, including CBT and Humanistic approaches.</li>
+  <li>Indian and consciousness-based practices, specifically Integral Yoga Psychology (IYP).</li>
+  <li>The counselling journey as collaborative work.</li>
+  <li>Self-awareness, self-knowledge and recognition of recurring patterns.</li>
+  <li>Self-acceptance, self-compassion, empowerment and confident self-leadership.</li>
+</ul>
+<p>The developer does not independently add qualifications, registrations, treatment specialisms, therapeutic methods or clinical claims. The practice owner approves any additional content before publication.</p>
+<p><b>END OF REQUIREMENTS</b></p>
+
+<!-- ============================== APPENDIX A ============================== -->
+<h1 class="newpage">Appendix A. Change Log</h1>
+<p>Priority: High means fix before build starts, Medium means fix before launch, Low is polish.</p>
+
+<h2>A.1 Changes in Version 3.2 (from Version 3.1)</h2>
+<p>Each change applies a finding from the review of Version 3.1, accepted on 5 December 2026. The review finding number is given for reference.</p>
+<table>
+  <thead><tr><th style="width:4%">#</th><th style="width:11%">Section</th><th>Change</th><th style="width:31%">Reason</th><th style="width:8%">Finding</th><th style="width:9%">Priority</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>4.6</td><td>A Sage background carries no text. Added Sage Tint (#E6ECE4) for panels that hold text.</td><td>Forest Green on Sage is 4.04:1 and Deep Terracotta on Sage is 2.76:1, both below 4.5:1.</td><td>1</td><td>High</td></tr>
+    <tr><td>2</td><td>4.6</td><td>Links inside body text are underlined.</td><td>Deep Terracotta links and Forest Green text are 1.47:1 apart. WCAG 1.4.1 needs 3:1 or a non-colour cue.</td><td>2</td><td>High</td></tr>
+    <tr><td>3</td><td>11.7</td><td>Focus indicators use Forest Green or Deep Terracotta at 3:1 or more.</td><td>Sage and Terracotta fail the 3:1 rule for interface parts.</td><td>3</td><td>High</td></tr>
+    <tr><td>4</td><td>9.7</td><td>Launch minimum for the help page (112, Tele-MANAS, a line for other countries) and a "Numbers last verified" date.</td><td>The countries served are still undecided, which blocked launch. The date makes the twice-yearly review checkable.</td><td>5</td><td>High</td></tr>
+    <tr><td>5</td><td>11.6</td><td>Fonts are self-hosted. Third-party embeds need owner approval.</td><td>Loading fonts from Google sends each visitor's IP address to Google.</td><td>7</td><td>High</td></tr>
+    <tr><td>6</td><td>11.6</td><td>Analytics are cookieless (Cloudflare Web Analytics), so no consent banner is needed. The help page is not tracked. Email-button clicks are not recorded by this tool.</td><td>A banner adds friction for people in distress. Visits to a crisis page are sensitive.</td><td>8</td><td>High</td></tr>
+    <tr><td>7</td><td>3, 8.10</td><td>The under-18 decision now points to Section 17, item 5.</td><td>Version 3.1 pointed to item 6, which is jurisdictions.</td><td>9</td><td>Medium</td></tr>
+    <tr><td>8</td><td>App. C</td><td>Social media links (Appendix C, item 4) affect 8.11, not 11.2.</td><td>11.2 is Responsive design. The links would sit in the footer.</td><td>10</td><td>Medium</td></tr>
+    <tr><td>9</td><td>App. A.2</td><td>Change 26 now cites 11.2 for the browser list. Change 33 now says three FAQ topics.</td><td>Wrong section and wrong count in the Version 3.1 change log.</td><td>11, 12</td><td>Medium</td></tr>
+    <tr><td>10</td><td>17, App. C</td><td>Section 17 is the single owner checklist (items 22 to 26 added). Appendix C now points to it.</td><td>Two overlapping lists with different numbering would drift apart.</td><td>14</td><td>Medium</td></tr>
+    <tr><td>11</td><td>7, 8.10, 8.11, 9.7, 11.4, 13.1, 16</td><td>Removed references to Version 3.0 and "(new)" markers from the requirements text.</td><td>Sections 1 to 18 are meant to read as a clean build document. The history lives in Appendix A.</td><td>15</td><td>Medium</td></tr>
+    <tr><td>12</td><td>7, 8.6, 10</td><td>Virtual-session information lives on the Fees and Pricing page under "How sessions work".</td><td>Section 10 content had no page.</td><td>16</td><td>Medium</td></tr>
+    <tr><td>13</td><td>7, 9.3, 12</td><td>Confidentiality and email handling are sections of the Privacy Policy, linked from Begin a Conversation.</td><td>Section 12 items 4 and 6 had no page.</td><td>17</td><td>Medium</td></tr>
+    <tr><td>14</td><td>7</td><td>Added a "page not found" page with the standard header and footer.</td><td>Visitors on a missing page would otherwise lose the crisis line.</td><td>18</td><td>Medium</td></tr>
+    <tr><td>15</td><td>Whole document</td><td>Version set to 3.2.</td><td></td><td></td><td>Low</td></tr>
+  </tbody>
+</table>
+<p class="small">Not included in Version 3.2: review finding 4 (email authentication) awaits a decision on the email provider, and findings 6, 13 and 19 to 27 have not yet been reviewed.</p>
+
+<h2>A.2 Changes in Version 3.1 (from Version 3.0)</h2>
+<table>
+  <thead><tr><th style="width:4%">#</th><th style="width:10%">Section</th><th>Change</th><th style="width:35%">Reason</th><th style="width:9%">Priority</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>4.6</td><td>Added Deep Terracotta (#8A4F3C) and Deep Sage (#4F6B5C). Restricted sage and terracotta to non-text use.</td><td>Terracotta is 2.75:1 on white and 2.40:1 on beige. Sage is 2.33:1 on white. WCAG needs 4.5:1 for text and 3:1 for interface parts. White text on a terracotta button would fail.</td><td>High</td></tr>
+    <tr><td>2</td><td>7, 8.11, 9.7</td><td>Added the If You Need Help Now page and a site-wide footer crisis line.</td><td>The notice says to contact a crisis service but names none. Anyone in distress on a page without the notice gets nothing.</td><td>High</td></tr>
+    <tr><td>3</td><td>9.3</td><td>Added copy-address and copy-message buttons and a "What happens next" note.</td><td>A mailto link does nothing when the device has no mail app set up. Many desktop and webmail users are in that position.</td><td>High</td></tr>
+    <tr><td>4</td><td>9.5</td><td>Added inbox set-up checklist: practice domain, two-step sign-in, auto-reply, spam check, cover plan.</td><td>One inbox run by one person is the only door into the practice. First emails often land in spam.</td><td>High</td></tr>
+    <tr><td>5</td><td>13.1</td><td>Added a table of who drafts and who approves each kind of content.</td><td>Version 3.0 stops the developer adding claims but expects all pages built. Nobody was named to write the copy.</td><td>High</td></tr>
+    <tr><td>6</td><td>15</td><td>Rewrote acceptance criteria as testable rows with a check method.</td><td>"Presented clearly" and "accurately describes" cannot be tested or disputed fairly.</td><td>High</td></tr>
+    <tr><td>7</td><td>11.6</td><td>Banned advertising pixels, remarketing tags, session recording and heat maps.</td><td>Visitors are often in distress. Ad tracking on a counselling site is a privacy harm and a trust risk.</td><td>High</td></tr>
+    <tr><td>8</td><td>12</td><td>Named India's Digital Personal Data Protection Act, 2023 and the need for a Privacy Policy that matches real site behaviour. Added retention of client emails.</td><td>Version 3.0 said "applicable obligations" without naming any. Emails from clients are records.</td><td>High</td></tr>
+    <tr><td>9</td><td>3, 17</td><td>Stated that the site addresses adults and made under-18 work an owner decision.</td><td>Counselling minors raises consent and legal questions the site must not skip past.</td><td>High</td></tr>
+    <tr><td>10</td><td>1.1</td><td>Added a scope section with out-of-scope items.</td><td>Booking, newsletters, copywriting and logo design were unaddressed, which invites disputes.</td><td>Medium</td></tr>
+    <tr><td>11</td><td>1, 2, 9.1, 15</td><td>Email-only rule now stated in full once (9.1) and referred to elsewhere.</td><td>The rule appeared four times in different words. Copies drift apart as documents are edited.</td><td>Medium</td></tr>
+    <tr><td>12</td><td>2</td><td>Replaced "relevant digital channels" with search visibility. Added a safety objective.</td><td>The old wording was too vague to test.</td><td>Medium</td></tr>
+    <tr><td>13</td><td>5.1</td><td>Removed "healing" from the approach statement.</td><td>Section 12 bans claims of healing. Section 5.1 used the word.</td><td>Medium</td></tr>
+    <tr><td>14</td><td>5</td><td>Added a wording rule ("may", "can") and counsellor sign-off on all outcome statements. "Some people find" now introduces the CBT list.</td><td>Lists such as "easing distress" read as outcome promises.</td><td>Medium</td></tr>
+    <tr><td>15</td><td>5.3</td><td>Asked for a plain-language IYP explanation and, if true, a line that no religious belief is needed.</td><td>Supports the "not a religious centre" rule in 4.5 for visitors new to the term.</td><td>Medium</td></tr>
+    <tr><td>16</td><td>4.5</td><td>Added imagery guidance with examples to avoid.</td><td>"Not spiritual" is hard to apply without concrete examples.</td><td>Medium</td></tr>
+    <tr><td>17</td><td>6.1</td><td>"Therapist and counselee" changed to "counsellor and client".</td><td>Three terms for two roles. "Therapist" may imply a title not yet verified under Section 12.</td><td>Medium</td></tr>
+    <tr><td>18</td><td>7</td><td>Grouped navigation and moved legal pages to the footer.</td><td>Twelve flat pages cut against "simple and uncluttered".</td><td>Medium</td></tr>
+    <tr><td>19</td><td>7, 8.9</td><td>Client Feedback page launches only when approved feedback exists. Owner confirms professional body rules on testimonials.</td><td>An empty page weakens credibility. Rules on testimonials differ by profession and country.</td><td>Medium</td></tr>
+    <tr><td>20</td><td>8.5, 8.6</td><td>Fees now live only on the Fees page. Services link to it.</td><td>Fees shown in two places go out of sync.</td><td>Medium</td></tr>
+    <tr><td>21</td><td>9.4</td><td>Named the mail apps to test, required URL encoding and plain-text address.</td><td>mailto behaves differently across apps and breaks on unencoded line breaks.</td><td>Medium</td></tr>
+    <tr><td>22</td><td>9.1, 9.7</td><td>Clarified that third-party helplines are safety information, not contact channels.</td><td>Listing phone numbers would otherwise appear to break the no-telephone rule.</td><td>Medium</td></tr>
+    <tr><td>23</td><td>10</td><td>Added platform privacy settings, no card details by email, time zone format and connection fallback.</td><td>Closes safety and payment gaps in virtual delivery.</td><td>Medium</td></tr>
+    <tr><td>24</td><td>11.1, 13.2</td><td>Added draft and preview stage and a post-launch fix period.</td><td>Owner approval must happen before publication. Defects found after launch need a home.</td><td>Medium</td></tr>
+    <tr><td>25</td><td>11.3</td><td>Backups kept off the server and one restore tested. Comments off. No public registration.</td><td>A backup never restored is a guess.</td><td>Medium</td></tr>
+    <tr class="chg"><td>26</td><td>11.4, 11.2</td><td>Added Core Web Vitals targets (11.4) and a browser list (11.2).</td><td>Version 3.0 had no performance or browser requirement.</td><td>Medium</td></tr>
+    <tr><td>27</td><td>11.7</td><td>Named WCAG 2.2 Level AA.</td><td>"Good colour contrast" cannot be tested.</td><td>Medium</td></tr>
+    <tr><td>28</td><td>16</td><td>Timeline extended from five to six weeks with a content delivery date.</td><td>Approved credentials, fees and policies are unlikely to be ready in Week 1.</td><td>Medium</td></tr>
+    <tr><td>29</td><td>17</td><td>Added items: logo, under-18 clients, crisis helplines, social links, copy drafting, fix period, practice-domain email.</td><td>Gaps found during review.</td><td>Medium</td></tr>
+    <tr><td>30</td><td>9.2</td><td>Replaced "send us" and "we will respond" with neutral wording.</td><td>The document says the counsellor replies personally. "We" implies a team that may not exist.</td><td>Low</td></tr>
+    <tr><td>31</td><td>9.2</td><td>Added a Name line to both templates and made the placeholder text an instruction to delete.</td><td>The sender's display name may be an alias. Bracketed text could otherwise be sent as written.</td><td>Low</td></tr>
+    <tr><td>32</td><td>8.7</td><td>Removed the word "revised".</td><td>Leftover from drafting. It refers to a model the reader has not seen.</td><td>Low</td></tr>
+    <tr class="chg"><td>33</td><td>8.8, 8.10</td><td>Blog comments off, review before publishing and plain-English rule. Three FAQ topics added.</td><td>Safety, quality and gaps in visitor questions.</td><td>Low</td></tr>
+    <tr><td>34</td><td>Whole document</td><td>Version set to 3.1. Wording tightened and "the website should" repetition reduced.</td><td>Readability.</td><td>Low</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================== APPENDIX B ============================== -->
+<h1>Appendix B. Email-Only Communication: Risks and Handling</h1>
+<p>Email-only is treated as a fixed requirement. These risks sit alongside it so the owner can decide with full information. None of the mitigations adds a new contact channel.</p>
+<table>
+  <thead><tr><th style="width:22%">Risk</th><th style="width:33%">Why it matters</th><th>How this document handles it</th></tr></thead>
+  <tbody>
+    <tr><td>A mailto link does nothing without a mail app</td><td>Visitors on computers using webmail click and nothing happens.</td><td>Visible address, copy buttons and a copyable message (9.3).</td></tr>
+    <tr><td>First emails land in spam</td><td>The visitor waits, the counsellor never sees it, both sides feel ignored.</td><td>Spam check routine, "what if I do not hear back?" guidance and an agreed response time (9.5, 8.10).</td></tr>
+    <tr><td>Sensitive details sent by unsecured email</td><td>Clients may over-share in a first message.</td><td>Notice beside every button, short template, practice-domain mailbox with two-step sign-in (9.5, 9.6). Owner may also consider an encrypted mail provider.</td></tr>
+    <tr><td>Crisis messages sent to an unmonitored inbox</td><td>A person in danger may write and wait.</td><td>Notice, auto-reply repeating it, footer line and help page (8.11, 9.5, 9.7).</td></tr>
+    <tr><td>Some people will not write an email</td><td>Anxious visitors may find a blank email hard, and some prefer to talk.</td><td>Short template and "a few sentences are enough" wording. The owner accepts that some enquiries will be lost.</td></tr>
+    <tr><td>Address harvesting by spammers</td><td>A visible address attracts junk mail.</td><td>Spam filtering and an optional light measure that keeps the address readable (9.4).</td></tr>
+    <tr><td>One inbox, one person</td><td>Illness or leave leaves visitors unanswered.</td><td>Leave auto-reply and a named cover plan (9.5).</td></tr>
+    <tr><td>Emails are client records</td><td>They fall under data protection and retention duties.</td><td>Retention and deletion procedure verified by the owner (12).</td></tr>
+    <tr class="chg"><td>Analytics cannot see sent emails</td><td>Click counts overstate enquiries, and the first-release analytics tool does not count clicks at all.</td><td>The owner compares visits to Begin a Conversation with emails received (11.6).</td></tr>
+  </tbody>
+</table>
+
+<!-- ============================== APPENDIX C ============================== -->
+<h1>Appendix C. Open Decisions for the Practice Owner</h1>
+<p class="chg">These decisions need discussion before they can be answered. Each one is an item in the Section 17 checklist, which holds its full wording. Nothing in this document assumes an answer unless it is marked as decided.</p>
+<table class="chg">
+  <thead><tr><th style="width:5%">#</th><th>Decision</th><th style="width:13%">Section 17 item</th><th style="width:16%">Affects</th><th style="width:16%">Status</th></tr></thead>
+  <tbody>
+    <tr><td>1</td><td>What "DPP" stands for, and a copy of the profile</td><td>22</td><td>5, 6, 18</td><td>Open</td></tr>
+    <tr><td>2</td><td>Solo practice or team ("I" or "we")</td><td>23</td><td>9.2, all copy</td><td>Open</td></tr>
+    <tr><td>3</td><td>Countries served and what registration allows</td><td>6</td><td>3, 9.7, 11.5, 12</td><td>Open</td></tr>
+    <tr><td>4</td><td>Social media profile links (display-only)</td><td>19</td><td>9.1, 8.11</td><td>Open</td></tr>
+    <tr><td>5</td><td>Client Feedback at launch, and professional body rules</td><td>16</td><td>7, 8.9</td><td>Open</td></tr>
+    <tr><td>6</td><td>Work with anyone under 18, and the consent process</td><td>5</td><td>3, 8.10, 12</td><td>Open</td></tr>
+    <tr><td>7</td><td>Email provider and level of security</td><td>1</td><td>9.5, 12</td><td>Open</td></tr>
+    <tr><td>8</td><td>Languages offered, and English-only at launch</td><td>24</td><td>3, 8.3</td><td>Open</td></tr>
+    <tr><td>9</td><td>Response time, monitoring days and absence cover</td><td>12, 13</td><td>9.5</td><td>Open</td></tr>
+    <tr><td>10</td><td>Who drafts copy and legal text, and legal review</td><td>20</td><td>13.1</td><td>Open</td></tr>
+    <tr><td>11</td><td>Crisis helplines per country, and who checks them</td><td>18</td><td>9.7</td><td>Open</td></tr>
+    <tr><td>12</td><td>The adjusted palette in 4.6</td><td>25</td><td>4.6</td><td>Open</td></tr>
+    <tr><td>13</td><td>Post-launch fix period and its cost</td><td>21</td><td>13.2</td><td>Open</td></tr>
+    <tr><td>14</td><td>Hosting location</td><td>26</td><td>11.1, 11.6, 12</td><td><span class="decided">Decided: Cloudflare Pages</span></td></tr>
+    <tr><td>15</td><td>Existing logo or wordmark, or a new design</td><td>15</td><td>4, 17</td><td>Open</td></tr>
+  </tbody>
+</table>
+
+</body>
+</html>

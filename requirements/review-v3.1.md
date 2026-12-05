@@ -11,7 +11,7 @@ Priority follows Appendix A: **High** = fix before the build starts, **Medium** 
 
 ## Decision record
 
-Verdicts are from Rishi's review comments on the shared review page (5 December 2026). "Doc" means the fix belongs in the next revision of the requirements document. "Site" means it is built into the website repository.
+Verdicts are from Rishi's review comments on the shared review page (5 December 2026). "Doc" means the fix belongs in the requirements document; Version 3.2 applies every accepted finding, including the site-side ones, to the requirement text. "Site" means it is built into the website repository.
 
 | # | Finding | Decision | Where | Status |
 |---|---|---|---|---|
@@ -23,13 +23,13 @@ Verdicts are from Rishi's review comments on the shared review page (5 December 
 | 6 | Tap-to-call helplines | *Not yet reviewed* | Site | Built. Needs sign-off. |
 | 7 | Self-hosted fonts | Accepted ("if not too much hassle") | Site | Done |
 | 8 | Cookieless analytics | Accepted ("if not too much hassle") | Site | Done: Cloudflare Web Analytics, help page excluded. Needs the token from Cloudflare. Does not count email-button clicks. |
-| 9 | Under-18 cross-reference | Accepted | Doc | For v3.2 |
-| 10 | Appendix C #4 reference | Accepted | Doc | For v3.2 |
-| 11 | Change log #26 reference | Accepted | Doc | For v3.2 |
-| 12 | Change log #33 count | Accepted | Doc | For v3.2 |
+| 9 | Under-18 cross-reference | Accepted | Doc | Done in v3.2 (`requirements/Koham_Website_Requirements_v3.2.pdf`) |
+| 10 | Appendix C #4 reference | Accepted | Doc | Done in v3.2 (`requirements/Koham_Website_Requirements_v3.2.pdf`) |
+| 11 | Change log #26 reference | Accepted | Doc | Done in v3.2 (`requirements/Koham_Website_Requirements_v3.2.pdf`) |
+| 12 | Change log #33 count | Accepted | Doc | Done in v3.2 (`requirements/Koham_Website_Requirements_v3.2.pdf`) |
 | 13 | IYP wording rule | *Not yet reviewed* | Doc + Site | Hedged draft on the site. Needs counsellor wording. |
-| 14 | Single owner checklist | Accepted | Doc | For v3.2 |
-| 15 | Remove v3.0 references | Accepted | Doc | For v3.2 |
+| 14 | Single owner checklist | Accepted | Doc | Done in v3.2 (`requirements/Koham_Website_Requirements_v3.2.pdf`) |
+| 15 | Remove v3.0 references | Accepted | Doc | Done in v3.2 (`requirements/Koham_Website_Requirements_v3.2.pdf`) |
 | 16 | "How sessions work" page | Accepted | Site | Done (Fees page) |
 | 17 | Confidentiality and email handling | Accepted | Site | Done: Privacy Policy sections, linked from Begin a Conversation |
 | 18 | 404 page | Accepted | Site | Done |
