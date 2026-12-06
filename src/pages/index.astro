@@ -31,15 +31,8 @@ const jsonLd = {
         <p class="lede">{siteData.statement}</p>
         <a class="btn btn--primary" href={CONTACT_HREF}>Begin a Conversation</a>
       </div>
-      <div class="hero-art" aria-hidden="true">
-        <svg viewBox="0 0 400 320" preserveAspectRatio="xMidYMid meet">
-          <circle cx="210" cy="160" r="140" fill="none" stroke="#9BAF9B" stroke-width="1.5" />
-          <circle cx="210" cy="160" r="100" fill="none" stroke="#9BAF9B" stroke-width="1.5" />
-          <circle cx="210" cy="160" r="60" fill="#E6ECE4" />
-          <circle cx="210" cy="160" r="22" fill="#C78F79" />
-          <path d="M40 250 C 120 200, 160 290, 250 240 S 360 220, 390 250" fill="none" stroke="#344B40" stroke-width="2" />
-        </svg>
-      </div>
+      <!-- Hero imagery: none for now. Add an owner-approved photograph here later
+           (natural light, water, plants or open space; requirements 4.5). -->
     </div>
   </section>
 
@@ -133,9 +126,8 @@ const jsonLd = {
 
 <style>
   .hero { padding-block: clamp(2.5rem, 7vw, 5rem); }
-  .hero-inner { display: grid; gap: 2rem; align-items: center; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
-  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); }
-  .hero-art svg { width: 100%; height: auto; max-height: 340px; }
+  .hero-inner { display: grid; gap: 2rem; align-items: center; grid-template-columns: minmax(0, 1fr); }
+  .hero h1 { font-size: clamp(2.2rem, 5.5vw, 3.6rem); max-width: 16ch; }
   .question { font-size: clamp(2rem, 5vw, 3rem); margin-top: 0; }
   .two-col { display: grid; gap: 2.5rem; grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: start; }
   .two-col h2 { margin-top: 0; }
@@ -150,7 +142,6 @@ const jsonLd = {
   }
   .card h3 { margin-top: 0; }
   @media (max-width: 760px) {
-    .hero-inner, .two-col { grid-template-columns: minmax(0, 1fr); }
-    .hero-art { max-width: 320px; }
+    .two-col { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
