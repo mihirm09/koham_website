@@ -5,8 +5,8 @@
 //
 //   node scripts/brand/build-logo.mjs
 //
-// Input:  requirements/logos/1-bilingual-horizontal.svg (outlined wordmark: Tiro
-//         Devanagari "कोऽहम्", "Who am I?", "EMOTIONAL WELLBEING"). The Latin name
+// Input:  brand/source/wordmark-parts.svg (outlines: Tiro Devanagari "कोऽहम्",
+//         "Who am I?", "EMOTIONAL WELLBEING"; see brand/README.md). The Latin name
 //         "Kohum" is outlined here from Lora Medium (the site's self-hosted font),
 //         matched to the source's size, baseline and letter-spacing. The practice
 //         chose the spelling "Kohum" (domain kohum.org); कोऽहम् is unchanged.
@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url';
 import opentype from 'opentype.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
-const SRC = join(ROOT, 'requirements/logos/1-bilingual-horizontal.svg');
+const SRC = join(ROOT, 'brand/source/wordmark-parts.svg');
 const OUT = join(ROOT, 'public/brand');
 
 const C = {
@@ -120,7 +120,8 @@ if (!DEVANAGARI || !WHO || !SUB) {
 }
 
 // ---------- The Latin name, outlined from Lora Medium ----------
-// Calibrated so "Koham" drawn this way overlays the source's outlined "Koham"
+// Calibrated so "Koham" drawn this way overlays the outlined "Koham" in the
+// original wordmark, requirements/logos/1-bilingual-horizontal.svg
 // (size 63.943, baseline 59.977, +0.3675 tracking per letter gap).
 const BRAND = 'Kohum';
 const LORA = join(ROOT, 'node_modules/@fontsource/lora/files/lora-latin-500-normal.woff');

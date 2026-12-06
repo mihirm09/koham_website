@@ -85,12 +85,6 @@ Supply the Section 17 items. In particular: the official email address, credenti
 
 ## Logo (provisional)
 
-The site uses a **provisional** logo for testing: the avagraha-path mark with the bilingual wordmark from `requirements/logos/1-bilingual-*`. The final direction is still the counsellor's decision (Section 17, item 15).
+The site uses a **provisional** logo for testing: the avagraha-path mark with the bilingual Kohum / कोऽहम् wordmark. The final direction is the counsellor's decision (Section 17, item 15).
 
-`node scripts/brand/build-logo.mjs` regenerates every logo file:
-
-- `public/brand/`: mark, icon, header lockup, full and reversed lockups, and PNGs for the 32px favicon, the 512px icon and the 1200×630 social image
-- `public/favicon.svg` and `public/apple-touch-icon.png`
-- `src/lib/brand.json` and `src/styles/brand.generated.css`, which hold the sizes the header and footer use
-
-The generator reads the outlined wordmark from `requirements/logos/`. To change the logo, edit the script or swap the source and re-run it. Every text colour in the logo passes 4.5:1 on its background. The reversed version uses #C9D6CB and #E3B6A4 on Forest, because Sage and Terracotta fall below that there.
+**Everything about the logo is documented in [brand/README.md](brand/README.md).** That covers where the final files live (`public/brand/`), the source outlines (`brand/source/`), how to regenerate them (`node scripts/brand/build-logo.mjs`), each version's use, and the colour and contrast table. A fresh clone can rebuild the logo with no other files needed.
