@@ -1,5 +1,5 @@
 {
-  "name": "koham-website",
+  "name": "kohum-website",
   "type": "module",
   "version": "0.1.0",
   "private": true,
@@ -27,6 +27,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "decap-server": "^3.11.6",
+    "opentype.js": "^2.0.0",
     "typescript": "^6.0.3"
   }
 }

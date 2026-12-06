@@ -1,6 +1,6 @@
 ---
 title: Privacy Policy
-description: How Koham Emotional Wellbeing handles personal information, cookies and email.
+description: How Kohum Emotional Wellbeing handles personal information, cookies and email.
 approved: false
 ---
 

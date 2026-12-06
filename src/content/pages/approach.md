@@ -40,7 +40,7 @@ IYP turns attention towards the deeper centre of one's being. Some people find i
 - [TO CONFIRM: wording for "growth that extends beyond symptom management".]
 - Movement towards authentic living.
 
-[TO CONFIRM: if true, one line saying that no religious belief or practice is needed to work with Koham.]
+[TO CONFIRM: if true, one line saying that no religious belief or practice is needed to work with Kohum.]
 
 ## How the approaches fit together
 

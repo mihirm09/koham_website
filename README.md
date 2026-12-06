@@ -1,8 +1,8 @@
-# Koham Emotional Wellbeing: website
+# Kohum Emotional Wellbeing: website
 
 Static site built with [Astro](https://astro.build) 7, with [Decap CMS](https://decapcms.org) at `/admin/` for the practice owner. It implements *Website Requirements v3.2* (see `requirements/`). The review notes are in `requirements/review-v3.1.md`.
 
-**Deployment:** Cloudflare Pages. See [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md). Every build is hidden from search engines until `KOHAM_LAUNCHED=true` is set at launch, and that launched build also runs the release gate.
+**Deployment:** Cloudflare Pages. See [docs/deploy-cloudflare.md](docs/deploy-cloudflare.md). Every build is hidden from search engines until `KOHUM_LAUNCHED=true` is set at launch, and that launched build also runs the release gate.
 
 ## Status: base build, awaiting owner content
 

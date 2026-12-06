@@ -46,12 +46,12 @@ for (const p of pages) {
 
 // 2b. Brand assets (provisional logo): sized images, correct alt text, icons present.
 for (const p of pages) {
-  check(/<a class="brand"[^>]*aria-label="[^"]+"[^>]*>\s*<img[^>]+src="\/brand\/koham-lockup-header\.svg"[^>]+width="\d+"[^>]+height="\d+"[^>]+alt=""/.test(p.html), 'Header logo is sized and labelled by its link', p.path);
-  check(/<img[^>]+src="\/brand\/koham-lockup\.svg"[^>]+alt="[^"]+"/.test(p.html), 'Footer logo has alt text', p.path);
+  check(/<a class="brand"[^>]*aria-label="[^"]+"[^>]*>\s*<img[^>]+src="\/brand\/kohum-lockup-header\.svg"[^>]+width="\d+"[^>]+height="\d+"[^>]+alt=""/.test(p.html), 'Header logo is sized and labelled by its link', p.path);
+  check(/<img[^>]+src="\/brand\/kohum-lockup\.svg"[^>]+alt="[^"]+"/.test(p.html), 'Footer logo has alt text', p.path);
   const og = p.html.match(/<meta property="og:image" content="([^"]+)"/)?.[1];
   check(!!og && /^https?:\/\//.test(og), 'Social image has an absolute URL', p.path);
 }
-for (const f of ['favicon.svg', 'apple-touch-icon.png', 'brand/koham-icon-32.png', 'brand/koham-og.png', 'brand/koham-lockup.svg', 'brand/koham-lockup-header.svg']) {
+for (const f of ['favicon.svg', 'apple-touch-icon.png', 'brand/kohum-icon-32.png', 'brand/kohum-og.png', 'brand/kohum-lockup.svg', 'brand/kohum-lockup-header.svg']) {
   check(existsSync(join(DIST, f)), 'Brand file published', f);
 }
 
@@ -114,7 +114,7 @@ if (contact) {
 const help = page('/help-now/');
 if (help) {
   check(/href="tel:\d+/.test(help.html), 'Help page has tap-to-call numbers');
-  check(/independent/i.test(text(help.html)), 'Help page says services are independent of Koham');
+  check(/independent/i.test(text(help.html)), 'Help page says services are independent of Kohum');
   check(/Numbers last verified/.test(help.html), 'Help page shows a "last verified" line');
 }
 
@@ -176,7 +176,7 @@ if (RELEASE) {
 
 // Report
 const byLabel = (list) => [...new Set(list.map((l) => l.split(':')[0]))];
-console.log(`\nKoham site verification${RELEASE ? ' (release)' : ''}: ${pages.length} pages`);
+console.log(`\nKohum site verification${RELEASE ? ' (release)' : ''}: ${pages.length} pages`);
 console.log(`  ${passes.length} checks passed (${byLabel(passes).length} kinds)`);
 if (failures.length) {
   console.log(`  ${failures.length} checks FAILED:\n`);

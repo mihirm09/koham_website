@@ -1,4 +1,4 @@
-/* Koham palette (requirements Section 4.6), with contrast measured on white / beige.
+/* Kohum palette (requirements Section 4.6), with contrast measured on white / beige.
    Sage and Terracotta are decorative only: never text, links or button fills.
    Text never sits on a Sage background (Forest on Sage is 4.04:1, below 4.5:1). */
 :root {

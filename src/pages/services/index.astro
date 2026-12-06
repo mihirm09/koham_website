@@ -8,7 +8,7 @@ import { CONTACT_HREF } from '../../lib/nav';
 const entries = (await getCollection('services')).sort((a, b) => a.data.order - b.data.order);
 const services = await Promise.all(entries.map(async (e) => ({ ...e, Content: (await render(e)).Content })));
 ---
-<BaseLayout title="Services" description="Counselling services offered by Koham Emotional Wellbeing, delivered virtually.">
+<BaseLayout title="Services" description="Counselling services offered by Kohum Emotional Wellbeing, delivered virtually.">
   <section class="section">
     <div class="wrap">
       <h1>Services</h1>

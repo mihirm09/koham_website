@@ -42,7 +42,7 @@ const loadAnalytics = analyticsToken !== '' && Astro.url.pathname !== HELP_HREF;
     {(noindex || !INDEXABLE) && <meta name="robots" content="noindex, nofollow" />}
     <!-- PROVISIONAL logo set (avagraha path), pending the counsellor's decision. -->
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/brand/koham-icon-32.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/brand/kohum-icon-32.png" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <meta name="theme-color" content="#344B40" />
 
@@ -52,10 +52,10 @@ const loadAnalytics = analyticsToken !== '' && Astro.url.pathname !== HELP_HREF;
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonical} />
     <meta property="og:locale" content="en_GB" />
-    <meta property="og:image" content={new URL('/brand/koham-og.png', Astro.site)} />
+    <meta property="og:image" content={new URL('/brand/kohum-og.png', Astro.site)} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Koham Emotional Wellbeing. कोऽहम्, Who am I?" />
+    <meta property="og:image:alt" content="Kohum Emotional Wellbeing. कोऽहम्, Who am I?" />
     <meta name="twitter:card" content="summary_large_image" />
 
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}

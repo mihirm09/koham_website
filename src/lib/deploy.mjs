@@ -2,16 +2,16 @@
 //
 // Cloudflare Pages sets CF_PAGES_BRANCH and CF_PAGES_URL on every build.
 // The site stays hidden from search engines (noindex + robots.txt Disallow)
-// until KOHAM_LAUNCHED=true is set for the production environment. Branch
+// until KOHUM_LAUNCHED=true is set for the production environment. Branch
 // previews (including the CMS editorial-workflow drafts) are never indexable.
 
 const env = process.env;
 
-/** Set KOHAM_LAUNCHED=true on the production environment at launch. */
-export const LAUNCHED = env.KOHAM_LAUNCHED === 'true';
+/** Set KOHUM_LAUNCHED=true on the production environment at launch. */
+export const LAUNCHED = env.KOHUM_LAUNCHED === 'true';
 
 const branch = env.CF_PAGES_BRANCH;
-const productionBranch = env.KOHAM_PRODUCTION_BRANCH || 'main';
+const productionBranch = env.KOHUM_PRODUCTION_BRANCH || 'main';
 
 /** A Cloudflare branch preview, e.g. a CMS draft awaiting review. */
 export const IS_PREVIEW = Boolean(branch) && branch !== productionBranch;

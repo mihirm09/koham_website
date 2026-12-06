@@ -1,12 +1,15 @@
 #!/usr/bin/env node
-// Builds the PROVISIONAL Koham logo set (avagraha-path mark + bilingual wordmark)
+// Builds the PROVISIONAL Kohum logo set (avagraha-path mark + bilingual wordmark)
 // for testing on the site. The logo direction is still pending the counsellor's
 // decision (requirements Section 17, item 15).
 //
 //   node scripts/brand/build-logo.mjs
 //
-// Input:  requirements/logos/1-bilingual-horizontal.svg (outlined wordmark: Lora
-//         "Koham", Tiro Devanagari "कोऽहम्", "Who am I?", "EMOTIONAL WELLBEING")
+// Input:  requirements/logos/1-bilingual-horizontal.svg (outlined wordmark: Tiro
+//         Devanagari "कोऽहम्", "Who am I?", "EMOTIONAL WELLBEING"). The Latin name
+//         "Kohum" is outlined here from Lora Medium (the site's self-hosted font),
+//         matched to the source's size, baseline and letter-spacing. The practice
+//         chose the spelling "Kohum" (domain kohum.org); कोऽहम् is unchanged.
 // Output: public/brand/*.svg, public/favicon.svg, and PNGs (via headless Chrome
 //         and macOS sips) for the Apple touch icon, app icon and social image.
 //
@@ -17,6 +20,7 @@ import { join, dirname } from 'node:path';
 import { tmpdir } from 'node:os';
 import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import opentype from 'opentype.js';
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const SRC = join(ROOT, 'requirements/logos/1-bilingual-horizontal.svg');
@@ -30,10 +34,10 @@ const C = {
   revSub: '#C9D6CB', // 6.27:1 on Forest (Sage #9BAF9B is only 4.04:1)
 };
 export const CONTRAST = {
-  'Koham, Forest on white / beige': '9.43 / 8.24',
+  'Kohum, Forest on white / beige': '9.43 / 8.24',
   'Devanagari + dot, Deep Terracotta on white / beige': '6.43 / 5.62',
   'Descriptor, Deep Sage on white / beige': '5.85 / 5.11',
-  'Reversed Koham + stroke, Beige on Forest': '8.24',
+  'Reversed Kohum + stroke, Beige on Forest': '8.24',
   'Reversed Devanagari + dot, #E3B6A4 on Forest': '5.16',
   'Reversed descriptor, #C9D6CB on Forest': '6.27',
 };
@@ -108,14 +112,38 @@ const paths = [...src.matchAll(/<path\b[^>]*>/g)].map((m) => ({
   fill: (m[0].match(/\sfill="([^"]+)"/) || [])[1]?.toUpperCase(),
 }));
 const byFill = (hex) => paths.filter((p) => p.fill === hex.toUpperCase());
-const KOHAM = byFill(C.forest)[0]; // y 11.7–61
 const [DEVANAGARI, WHO] = byFill(C.deepTerracotta); // y 30.7–66.6 and 70.6–80.2
 const SUB = byFill(C.deepSage)[0]; // y 89.6–98.1
-if (!KOHAM || !DEVANAGARI || !WHO || !SUB) {
-  console.error('Unexpected wordmark structure: expected Forest, 2 × Deep Terracotta and Deep Sage paths.');
+if (!DEVANAGARI || !WHO || !SUB) {
+  console.error('Unexpected wordmark structure: expected 2 × Deep Terracotta and a Deep Sage path.');
   process.exit(1);
 }
-const DIVIDER_X = 229.48;
+
+// ---------- The Latin name, outlined from Lora Medium ----------
+// Calibrated so "Koham" drawn this way overlays the source's outlined "Koham"
+// (size 63.943, baseline 59.977, +0.3675 tracking per letter gap).
+const BRAND = 'Kohum';
+const LORA = join(ROOT, 'node_modules/@fontsource/lora/files/lora-latin-500-normal.woff');
+const loraBuf = readFileSync(LORA);
+const lora = opentype.parse(loraBuf.buffer.slice(loraBuf.byteOffset, loraBuf.byteOffset + loraBuf.byteLength));
+function outline(text, x, y, size, tracking) {
+  // Plain Latin layout (advance widths + pair kerning); no complex shaping needed.
+  const path = new opentype.Path(), scale = size / lora.unitsPerEm;
+  const glyphs = [...text].map((ch) => lora.charToGlyph(ch));
+  glyphs.forEach((g, i) => {
+    path.extend(g.getPath(x, y, size));
+    const next = glyphs[i + 1];
+    x += g.advanceWidth * scale + (next ? lora.getKerningValue(g, next) * scale + tracking : 0);
+  });
+  return path;
+}
+const wordPath = outline(BRAND, 0.011, 59.977, 63.943, 0.3675);
+const WORD = { d: wordPath.toPathData(2), box: wordPath.getBoundingBox() };
+// The source placed its divider and Devanagari for a name ending at x = 210.7.
+// Shift them by the difference so the spacing after the name stays identical.
+const SOURCE_NAME_RIGHT = 3.4 + 207.3;
+const SHIFT = f(WORD.box.x2 - SOURCE_NAME_RIGHT);
+const DIVIDER_X = f(229.48 + SHIFT);
 
 const svg = (vb, w, h, label, body) =>
   `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${vb}" width="${w}" height="${h}" role="img" aria-label="${label}"><title>${label}</title>${body}</svg>\n`;
@@ -127,38 +155,39 @@ function placeMark(top, bottom, left = 2) {
   return { transform: `translate(${f(tx)} ${f(ty)}) scale(${f(s)})`, right: left + (MARK.x1 - MARK.x0) * s };
 }
 
-const NAME = 'Koham Emotional Wellbeing';
+const NAME = 'Kohum Emotional Wellbeing';
 const LABEL_FULL = `${NAME}. कोऽहम्, Who am I?`;
 
 function lockups() {
   const out = {};
-  // Full lockup: mark spans the whole wordmark (top of Koham to the descriptor).
+  // Full lockup: mark spans the whole wordmark (top of Kohum to the descriptor).
   {
     const m = placeMark(11.7, 98.1);
     const dx = f(m.right + 18 - 2.9);
-    const W = f(dx + 333), H = 104;
+    const W = f(dx + 333 + SHIFT), H = 104;
     const body = (ink, accent, sub, rule, deva) =>
       `<g transform="${m.transform}">${markShapes(ink, accent)}</g>` +
-      `<g transform="translate(${dx} 0)"><path d="${KOHAM.d}" fill="${ink}"/>` +
+      `<g transform="translate(${dx} 0)"><path d="${WORD.d}" fill="${ink}"/>` +
       `<line x1="${DIVIDER_X}" y1="22" x2="${DIVIDER_X}" y2="84" stroke="${rule}" stroke-width="1.6"/>` +
-      `<path d="${DEVANAGARI.d}" fill="${deva}"/><path d="${WHO.d}" fill="${deva}"/><path d="${SUB.d}" fill="${sub}"/></g>`;
-    out['koham-lockup.svg'] = svg(`0 0 ${W} ${H}`, W, H, LABEL_FULL, body(C.forest, C.deepTerracotta, C.deepSage, C.sage, C.deepTerracotta));
-    out['koham-lockup-reversed.svg'] = svg(`0 0 ${W} ${H}`, W, H, LABEL_FULL, body(C.beige, C.revAccent, C.revSub, C.deepSage, C.revAccent));
+      `<g transform="translate(${SHIFT} 0)"><path d="${DEVANAGARI.d}" fill="${deva}"/><path d="${WHO.d}" fill="${deva}"/></g>` +
+      `<path d="${SUB.d}" fill="${sub}"/></g>`;
+    out['kohum-lockup.svg'] = svg(`0 0 ${W} ${H}`, W, H, LABEL_FULL, body(C.forest, C.deepTerracotta, C.deepSage, C.sage, C.deepTerracotta));
+    out['kohum-lockup-reversed.svg'] = svg(`0 0 ${W} ${H}`, W, H, LABEL_FULL, body(C.beige, C.revAccent, C.revSub, C.deepSage, C.revAccent));
     out._full = { W, H };
   }
-  // Header lockup: mark + Koham + divider + कोऽहम् (the tiny lines would be ~5 px in a header).
+  // Header lockup: mark + Kohum + divider + कोऽहम् (the tiny lines would be ~5 px in a header).
   {
     const top = 11.7, bottom = 66.6, m = placeMark(top, bottom, 1);
-    // A generous gap keeps the mark reading as a symbol, not as an "S" before "Koham".
+    // A generous gap keeps the mark reading as a symbol, not as an "S" before "Kohum".
     const dx = f(m.right + 26 - 3.4);
-    const W = f(dx + 332), y0 = 9, H = 60;
+    const W = f(dx + 332 + SHIFT), y0 = 9, H = 60;
     const body =
       `<g transform="${m.transform}">${markShapes(C.forest, C.deepTerracotta)}</g>` +
-      `<g transform="translate(${dx} 0)"><path d="${KOHAM.d}" fill="${C.forest}"/>` +
+      `<g transform="translate(${dx} 0)"><path d="${WORD.d}" fill="${C.forest}"/>` +
       `<line x1="${DIVIDER_X}" y1="26" x2="${DIVIDER_X}" y2="64" stroke="${C.sage}" stroke-width="1.6"/>` +
-      `<path d="${DEVANAGARI.d}" fill="${C.deepTerracotta}"/></g>`;
-    out['koham-lockup-header.svg'] = svg(`0 ${y0} ${W} ${H}`, W, H, `${NAME}. कोऽहम्`, body);
-    out._header = { W, H, kohamX: f(dx + 3.4) };
+      `<g transform="translate(${SHIFT} 0)"><path d="${DEVANAGARI.d}" fill="${C.deepTerracotta}"/></g></g>`;
+    out['kohum-lockup-header.svg'] = svg(`0 ${y0} ${W} ${H}`, W, H, `${NAME}. कोऽहम्`, body);
+    out._header = { W, H, wordX: f(dx + WORD.box.x1) };
   }
   return out;
 }
@@ -174,11 +203,11 @@ const icon = (size) => {
 
 mkdirSync(OUT, { recursive: true });
 const files = {
-  'koham-mark.svg': svg(MARK_VB, 48, 58, `${NAME} mark`, markShapes(C.forest, C.deepTerracotta)),
-  'koham-icon.svg': icon(64),
-  'koham-lockup.svg': L['koham-lockup.svg'],
-  'koham-lockup-reversed.svg': L['koham-lockup-reversed.svg'],
-  'koham-lockup-header.svg': L['koham-lockup-header.svg'],
+  'kohum-mark.svg': svg(MARK_VB, 48, 58, `${NAME} mark`, markShapes(C.forest, C.deepTerracotta)),
+  'kohum-icon.svg': icon(64),
+  'kohum-lockup.svg': L['kohum-lockup.svg'],
+  'kohum-lockup-reversed.svg': L['kohum-lockup-reversed.svg'],
+  'kohum-lockup-header.svg': L['kohum-lockup-header.svg'],
 };
 for (const [name, body] of Object.entries(files)) writeFileSync(join(OUT, name), body);
 writeFileSync(join(ROOT, 'public/favicon.svg'), icon(32));
@@ -186,8 +215,8 @@ writeFileSync(join(ROOT, 'src/lib/brand.json'), JSON.stringify({ full: L._full, 
 writeFileSync(
   join(ROOT, 'src/styles/brand.generated.css'),
   `/* Generated by scripts/brand/build-logo.mjs. Do not edit. */\n` +
-    `/* Indent that starts text under the K of Koham in the header lockup. */\n` +
-    `:root { --brand-sub-indent: ${((L._header.kohamX / L._header.W) * 100).toFixed(2)}%; }\n`,
+    `/* Indent that starts text under the K of Kohum in the header lockup. */\n` +
+    `:root { --brand-sub-indent: ${((L._header.wordX / L._header.W) * 100).toFixed(2)}%; }\n`,
 );
 
 // ---------- PNGs (Apple touch icon, app icon, social image) ----------
@@ -195,7 +224,7 @@ const CHROME = process.env.CHROME || '/Applications/Google Chrome.app/Contents/M
 if (!existsSync(CHROME) || process.platform !== 'darwin') {
   console.warn('Skipping PNGs: needs Google Chrome and macOS sips. SVGs were written.');
 } else {
-  const tmp = mkdtempSync(join(tmpdir(), 'koham-logo-'));
+  const tmp = mkdtempSync(join(tmpdir(), 'kohum-logo-'));
   const shot = (html, w, h, out) => {
     const page = join(tmp, 'p.html');
     writeFileSync(page, `<!doctype html><html><body style="margin:0">${html}</body></html>`);
@@ -206,15 +235,15 @@ if (!existsSync(CHROME) || process.platform !== 'darwin') {
     spawnSync('sips', ['--cropOffset', '0', '0', '-c', String(h), String(w), raw, '--out', out], { stdio: 'ignore' });
   };
   const tile = (px) => icon(px).replace('<svg ', '<svg style="display:block" ');
-  shot(tile(512), 512, 512, join(OUT, 'koham-icon-512.png'));
-  spawnSync('sips', ['-z', '180', '180', join(OUT, 'koham-icon-512.png'), '--out', join(ROOT, 'public/apple-touch-icon.png')], { stdio: 'ignore' });
-  spawnSync('sips', ['-z', '32', '32', join(OUT, 'koham-icon-512.png'), '--out', join(OUT, 'koham-icon-32.png')], { stdio: 'ignore' });
+  shot(tile(512), 512, 512, join(OUT, 'kohum-icon-512.png'));
+  spawnSync('sips', ['-z', '180', '180', join(OUT, 'kohum-icon-512.png'), '--out', join(ROOT, 'public/apple-touch-icon.png')], { stdio: 'ignore' });
+  spawnSync('sips', ['-z', '32', '32', join(OUT, 'kohum-icon-512.png'), '--out', join(OUT, 'kohum-icon-32.png')], { stdio: 'ignore' });
 
   // Open Graph image: 1200 x 630, full lockup on Warm Beige.
   const lw = 900, lh = Math.round((lw * L._full.H) / L._full.W);
   const og = `<div style="width:1200px;height:630px;background:${C.beige};display:grid;place-items:center">` +
-    L['koham-lockup.svg'].replace(/width="[^"]+" height="[^"]+"/, `width="${lw}" height="${lh}"`) + `</div>`;
-  shot(og, 1200, 630, join(OUT, 'koham-og.png'));
+    L['kohum-lockup.svg'].replace(/width="[^"]+" height="[^"]+"/, `width="${lw}" height="${lh}"`) + `</div>`;
+  shot(og, 1200, 630, join(OUT, 'kohum-og.png'));
   rmSync(tmp, { recursive: true, force: true });
 }
 

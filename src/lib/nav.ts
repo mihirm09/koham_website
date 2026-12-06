@@ -6,7 +6,7 @@ export const navGroups: (NavGroup | NavLink)[] = [
   {
     label: 'About',
     links: [
-      { label: 'About Koham', href: '/about/' },
+      { label: 'About Kohum', href: '/about/' },
       { label: 'Meet the Counsellor', href: '/meet-the-counsellor/' },
       { label: 'Therapeutic Approach', href: '/therapeutic-approach/' },
     ],

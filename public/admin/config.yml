@@ -11,7 +11,7 @@
 
 backend:
   name: github
-  repo: OWNER/koham-website # TO SET: GitHub repository that holds this site
+  repo: OWNER/kohum-website # TO SET: GitHub repository that holds this site
   branch: main
 local_backend: true
 
@@ -111,7 +111,7 @@ collections:
   - name: pages
     label: Pages
     files:
-      - { name: about, label: About Koham, file: src/content/pages/about.md, fields: &pagefields [{ name: title, label: Title, widget: string }, { name: description, label: Search description, widget: text }, { name: approved, label: Wording approved, widget: boolean }, { name: body, label: Content, widget: markdown }] }
+      - { name: about, label: About Kohum, file: src/content/pages/about.md, fields: &pagefields [{ name: title, label: Title, widget: string }, { name: description, label: Search description, widget: text }, { name: approved, label: Wording approved, widget: boolean }, { name: body, label: Content, widget: markdown }] }
       - { name: counsellor, label: Meet the Counsellor, file: src/content/pages/counsellor.md, fields: *pagefields }
       - { name: approach, label: Therapeutic Approach, file: src/content/pages/approach.md, fields: *pagefields }
       - { name: help, label: If You Need Help Now (intro), file: src/content/pages/help.md, fields: *pagefields }
