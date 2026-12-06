@@ -1,20 +1,26 @@
 #!/usr/bin/env bash
-# Builds the requirements PDF from its HTML source with headless Chrome.
+# Builds a requirements PDF from its HTML source with headless Chrome.
 #
-#   scripts/build-requirements-pdf.sh            # builds v3.2
-#   scripts/build-requirements-pdf.sh 3.3        # builds a later version
+#   scripts/build-requirements-pdf.sh            # builds the latest version (3.3)
+#   scripts/build-requirements-pdf.sh 3.2        # rebuilds an earlier version
 #
-# Source: requirements/v<version>/Koham_Website_Requirements_v<version>.html
-# Output: requirements/Koham_Website_Requirements_v<version>.pdf
+# Source: the single .html file in requirements/v<version>/
+#         (e.g. requirements/v3.3/Kohum_Website_Requirements_v3.3.html)
+# Output: requirements/<same name>.pdf
+#
+# Versions up to 3.2 are named Koham_*; from 3.3 the practice is spelled Kohum.
 set -euo pipefail
 
-VERSION="${1:-3.2}"
+VERSION="${1:-3.3}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-SRC="$ROOT/requirements/v$VERSION/Koham_Website_Requirements_v$VERSION.html"
-OUT="$ROOT/requirements/Koham_Website_Requirements_v$VERSION.pdf"
+DIR="$ROOT/requirements/v$VERSION"
 CHROME="${CHROME:-/Applications/Google Chrome.app/Contents/MacOS/Google Chrome}"
 
-[[ -f "$SRC" ]] || { echo "Source not found: $SRC" >&2; exit 1; }
+shopt -s nullglob
+SOURCES=("$DIR"/*.html)
+[[ ${#SOURCES[@]} -eq 1 ]] || { echo "Expected exactly one .html in $DIR, found ${#SOURCES[@]}" >&2; exit 1; }
+SRC="${SOURCES[0]}"
+OUT="$ROOT/requirements/$(basename "${SRC%.html}").pdf"
 [[ -x "$CHROME" ]] || { echo "Chrome not found. Set CHROME to its binary path." >&2; exit 1; }
 
 PROFILE="$(mktemp -d)"
